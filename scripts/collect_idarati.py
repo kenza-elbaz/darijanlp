@@ -88,38 +88,43 @@ async def extract(page, url: str) -> dict:
     return raw
 
 
-async def search_urls(page, keyword: str, limit: int) -> list[str]:
+SEARCH_PLACEHOLDER = re.compile(r"keyword|mot-cl|بحث|كلمة|recherche", re.I)
+
+
+async def run_search(page, keyword: str):
+    """Open the list page, type the keyword in the MAIN search box and return the
+    locator of the result items (the list right next to that box)."""
     await page.goto(LIST_URL, wait_until="networkidle")
-    box = page.get_by_role("textbox").first
-    await box.fill(keyword)
+    box = page.get_by_placeholder(SEARCH_PLACEHOLDER).first
+    if not await box.count():
+        box = page.get_by_role("textbox", name=SEARCH_PLACEHOLDER).first
+    await box.click()
+    await box.fill("")
+    await box.type(keyword, delay=40)      # real key events: the site filters as you type
     await box.press("Enter")
-    await page.wait_for_timeout(2500)
+    await page.wait_for_timeout(3500)
+    # innermost element that contains both the search box and a list = results column
+    container = page.locator("div", has=box).filter(has=page.locator("ul li")).last
+    return container.locator("ul > li")
+
+
+async def search_urls(page, keyword: str, limit: int, debug_dir: Path | None = None) -> list[str]:
+    items = await run_search(page, keyword)
+    if debug_dir:
+        await page.screenshot(path=str(debug_dir / f"search_{abs(hash(keyword)) % 10000}.png"))
+    titles = [t.strip() for t in await items.all_inner_texts()][:limit]
     urls = []
-    items = page.locator("main li[class], li").filter(has_text=re.compile(r"\S"))
-    count = min(await items.count(), 60)
-    seen_titles = set()
-    for i in range(count):
-        if len(urls) >= limit:
-            break
-        item = items.nth(i)
-        title = (await item.inner_text()).strip()
-        if not title or title in seen_titles or keyword.split()[0] not in title:
-            continue
-        seen_titles.add(title)
+    for i, title in enumerate(titles):
         try:
-            await item.click(timeout=5000)
-            await page.wait_for_url(re.compile(r"/procedure/[0-9a-f-]{36}"), timeout=10000)
-            urls.append(page.url.split("?")[0])
-            await page.go_back(wait_until="networkidle")
-            await page.wait_for_timeout(1500)
-            # the search may be reset after going back: refill it
-            box = page.get_by_role("textbox").first
-            if (await box.input_value()) != keyword:
-                await box.fill(keyword)
-                await box.press("Enter")
-                await page.wait_for_timeout(2500)
-            items = page.locator("main li[class], li").filter(has_text=re.compile(r"\S"))
-        except Exception as exc:  # item was not a procedure link
+            if i > 0:  # the search is lost after navigating back: redo it
+                items = await run_search(page, keyword)
+            await items.nth(i).click(timeout=8000)
+            await page.wait_for_url(re.compile(r"/procedure/[0-9a-f-]{36}"), timeout=15000)
+            url = page.url.split("?")[0]
+            if url not in urls:
+                urls.append(url)
+            print(f"   + {title[:70]}")
+        except Exception as exc:
             print(f"   skip '{title[:40]}': {type(exc).__name__}")
     return urls
 
@@ -134,14 +139,23 @@ async def main(args):
         page = await browser.new_page(locale="ar-MA")
         page.on("response", lambda r: net_log.write(f"{r.status} {r.url}\n")
                 if "json" in (r.headers.get("content-type") or "") else None)
+        debug_dir = out / "debug"
+        debug_dir.mkdir(exist_ok=True)
 
         urls: list[str] = list(dict.fromkeys(args.urls or []))
         if not args.urls:
-            for kw in KEYWORDS:
-                found = await search_urls(page, kw, args.per_keyword)
+            keywords = KEYWORDS[:args.max_keywords] if args.max_keywords else KEYWORDS
+            for kw in keywords:
+                found = await search_urls(page, kw, args.per_keyword, debug_dir)
                 print(f"{kw}: {len(found)} procedure(s)")
                 urls.extend(u for u in found if u not in urls)
                 await asyncio.sleep(args.delay)
+        (out / "urls.txt").write_text("\n".join(urls), encoding="utf-8")
+        if not urls:
+            print("No procedure found: existing procedures.jsonl left untouched. "
+                  f"Look at the screenshots in {debug_dir} and send them.")
+            await browser.close()
+            return
 
         raw_f = open(out / "raw_idarati.jsonl", "w", encoding="utf-8")
         proc_f = open(out / "procedures.jsonl", "w", encoding="utf-8")
@@ -173,4 +187,5 @@ if __name__ == "__main__":
     ap.add_argument("--per-keyword", type=int, default=3)
     ap.add_argument("--delay", type=float, default=1.5, help="seconds between requests")
     ap.add_argument("--urls", nargs="*", help="extract only these procedure URLs")
+    ap.add_argument("--max-keywords", type=int, default=0, help="test on the first N keywords only")
     asyncio.run(main(ap.parse_args()))
