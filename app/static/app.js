@@ -57,7 +57,7 @@
     for (const s of data.sources || []) {
       const a = document.createElement("a");
       a.className = "chip"; a.href = s.url; a.target = "_blank"; a.rel = "noopener";
-      a.textContent = `📄 ${s.label} · ${s.title}`; a.dir = "auto";
+      a.textContent = `📄 ${s.label} · ${s.title}`; a.dir = "auto"; a.title = s.title;
       meta.appendChild(a);
     }
     const tag = document.createElement("span");
