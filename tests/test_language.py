@@ -56,3 +56,10 @@ def test_glossary_expansion_multiform():
     for q in ["lbitaka", "la carte nationale", "البطاقة الوطنية", "national id"]:
         assert "البطاقة الوطنية للتعريف الإلكترونية" in glossary_expand(q, GLOSSARY)
     assert "شهادة السوابق العدلية بطاقة السجل العدلي" in glossary_expand("casier judiciaire", GLOSSARY)
+
+
+def test_stopwords_are_normalised_like_tokens():
+    # regression: raw-spelling stop-words used to miss normalised tokens
+    toks = tokenize("الوثائق المطلوبة للحصول على البطاقة الوطنية")
+    assert "وثايق" not in toks and "علي" not in toks and "حصول" not in toks
+    assert "بطاقه" in toks

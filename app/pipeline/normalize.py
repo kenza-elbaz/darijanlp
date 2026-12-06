@@ -33,6 +33,10 @@ ARABIC_STOPWORDS = {
     "ديال", "ديالي", "ديالك", "واش", "شنو", "اشنو", "كيفاش", "فين", "علاش", "باش",
     "بغيت", "خاصني", "خصني", "راه", "هاد", "هادي", "هادا", "دابا", "شي", "غير",
     "انا", "نتا", "نتي", "حنا", "كاين", "كاينه", "بزاف", "عافاك", "الله", "يرحم",
+    # administrative words present in almost every procedure sheet: they carry
+    # no information about WHICH procedure is meant
+    "الحصول", "بالنسبه", "الوثائق", "المطلوبه", "طلب", "الطلب", "اجل", "معالجه",
+    "تسليم", "القرار", "الاداري", "المصلحه", "المكلفه", "نسخه", "وثائق", "مطلوبه",
 }
 LATIN_STOPWORDS = {
     # French
@@ -73,14 +77,34 @@ def _strip_article(token: str) -> str:
     return token
 
 
+def _norm_set(words: set[str]) -> set[str]:
+    # Stop-words must go through the SAME normalisation as the tokens they are
+    # compared with (e.g. "الوثائق" -> "الوثايق", "على" -> "علي"), both with and
+    # without the article.
+    out = set()
+    for w in words:
+        n = normalize_for_index(w)
+        out.add(n)
+        out.add(_strip_article(n))
+    return out
+
+
+_STOP = None
+
+
 def tokenize(text: str) -> list[str]:
-    """Tokens used by BM25: normalised, stop-words removed, article stripped."""
+    """Tokens used by BM25: normalised, article stripped, stop-words removed."""
+    global _STOP
+    if _STOP is None:
+        _STOP = _norm_set(ARABIC_STOPWORDS) | LATIN_STOPWORDS
     tokens = []
     for tok in normalize_for_index(text).split():
-        if tok in ARABIC_STOPWORDS or tok in LATIN_STOPWORDS:
+        if tok in _STOP:
             continue
         if ARABIC_CHAR.search(tok):
             tok = _strip_article(tok)
+            if tok in _STOP:
+                continue
         if len(tok) >= 2:
             tokens.append(tok)
     return tokens

@@ -164,43 +164,41 @@ async def main(args):
         debug_dir = out / "debug"
         debug_dir.mkdir(exist_ok=True)
 
+        already = set()
+        raw_path = out / "raw_idarati.jsonl"
+        if args.append and raw_path.exists():
+            already = {json.loads(l)["url"] for l in raw_path.read_text(encoding="utf-8").splitlines() if l.strip()}
+            print(f"Append mode: {len(already)} procedures already collected")
         urls: list[str] = list(dict.fromkeys(args.urls or []))
         if not args.urls:
-            keywords = KEYWORDS[:args.max_keywords] if args.max_keywords else KEYWORDS
+            keywords = args.keywords or KEYWORDS
+            keywords = keywords[:args.max_keywords] if args.max_keywords else keywords
             for kw in keywords:
                 found = await search_urls(page, kw, args.per_keyword, debug_dir)
                 print(f"{kw}: {len(found)} procedure(s)")
                 urls.extend(u for u in found if u not in urls)
                 await asyncio.sleep(args.delay)
-        (out / "urls.txt").write_text("\n".join(urls), encoding="utf-8")
+        urls = [u for u in urls if u not in already]
+        with open(out / "urls.txt", "a" if args.append else "w", encoding="utf-8") as uf:
+            uf.write("\n".join(urls) + "\n")
         if not urls:
             print("No procedure found: existing procedures.jsonl left untouched. "
                   f"Look at the screenshots in {debug_dir} and send them.")
             await browser.close()
             return
 
-        raw_f = open(out / "raw_idarati.jsonl", "w", encoding="utf-8")
-        proc_f = open(out / "procedures.jsonl", "w", encoding="utf-8")
-        for n, url in enumerate(urls, 1):
-            try:
-                raw = await extract(page, url)
-            except Exception as exc:
-                print(f"FAILED {url}: {exc}")
-                continue
-            raw_f.write(json.dumps(raw, ensure_ascii=False) + "\n")
-            f = map_fields(raw)
-            rec = {
-                "id": f"IDR-{n:03d}", "title": raw["title"], "url": url,
-                "purpose": raw["purpose"], "administration": raw["administration"], "theme": "",
-                "documents": f["documents"], "receiving_office": f["receiving_office"],
-                "issuing_office": f["issuing_office"], "delay": " ".join(f["delay"]),
-                "cost": " ".join(f["cost"]), "legal_refs": f["legal_refs"], "collected_at": today,
-            }
-            proc_f.write(json.dumps(rec, ensure_ascii=False) + "\n")
-            print(f"[{n}/{len(urls)}] {raw['title'][:70]} | docs={len(f['documents'])}")
-            await asyncio.sleep(args.delay)
+        with open(raw_path, "a" if args.append else "w", encoding="utf-8") as raw_f:
+            for n, url in enumerate(urls, 1):
+                try:
+                    raw = await extract(page, url)
+                except Exception as exc:
+                    print(f"FAILED {url}: {exc}")
+                    continue
+                raw_f.write(json.dumps(raw, ensure_ascii=False) + "\n")
+                print(f"[{n}/{len(urls)}] {raw['title'][:70]} | sections={len(raw['sections'])}")
+                await asyncio.sleep(args.delay)
         await browser.close()
-    print(f"Done: {out / 'procedures.jsonl'}")
+    print("Raw data saved. Now run: python scripts/normalize_corpus.py")
 
 
 if __name__ == "__main__":
@@ -209,5 +207,7 @@ if __name__ == "__main__":
     ap.add_argument("--per-keyword", type=int, default=3)
     ap.add_argument("--delay", type=float, default=1.5, help="seconds between requests")
     ap.add_argument("--urls", nargs="*", help="extract only these procedure URLs")
+    ap.add_argument("--append", action="store_true", help="add to the existing raw file")
+    ap.add_argument("--keywords", nargs="*", help="override the keyword list")
     ap.add_argument("--max-keywords", type=int, default=0, help="test on the first N keywords only")
     asyncio.run(main(ap.parse_args()))

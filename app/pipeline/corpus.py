@@ -29,9 +29,11 @@ class Procedure:
     collected_at: str = ""
 
     def index_text(self) -> str:
-        """Text used for BM25 and embeddings."""
+        """Text used for BM25 and embeddings. The title is repeated (field
+        boosting, a cheap approximation of BM25F): it names the procedure, while
+        the body is full of generic words shared by every sheet."""
         return "\n".join([
-            self.title, self.purpose, self.administration, self.theme,
+            self.title, self.title, self.title, self.purpose, self.administration, self.theme,
             " ".join(self.documents), " ".join(self.receiving_office),
             self.delay, self.cost,
         ])
