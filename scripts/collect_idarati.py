@@ -107,8 +107,14 @@ async def run_search(page, keyword: str):
     # words (>= 4 letters). Menu / carousel items never contain them.
     words = [w for w in keyword.split() if len(w) >= 4] or [keyword]
     pattern = re.compile("|".join(re.escape(w) for w in words))
-    return (page.locator("li").filter(has_text=pattern)
-            .filter(has_not=page.locator("li")))
+    # role-based: matches <li> and <div role="listitem"> alike
+    items = (page.get_by_role("listitem").filter(has_text=pattern)
+             .filter(has_not=page.get_by_role("listitem")))
+    if not await items.count():
+        # fallback: any clickable element whose own text matches
+        items = page.locator("[class*=card], [class*=item], a, button").filter(has_text=pattern) \
+                    .filter(has_not=page.locator("[class*=card], [class*=item]"))
+    return items
 
 
 async def search_urls(page, keyword: str, limit: int, debug_dir: Path | None = None) -> list[str]:
@@ -116,6 +122,19 @@ async def search_urls(page, keyword: str, limit: int, debug_dir: Path | None = N
     if debug_dir:
         await page.screenshot(path=str(debug_dir / f"search_{abs(hash(keyword)) % 10000}.png"))
     titles = [t.strip() for t in await items.all_inner_texts()][:limit]
+    print(f"   {await items.count()} candidate item(s) for '{keyword}'")
+    if not titles and debug_dir:
+        # diagnostic: save the HTML around the first matching text node
+        words = [w for w in keyword.split() if len(w) >= 4] or [keyword]
+        html = await page.evaluate(
+            """(w) => { const el = [...document.querySelectorAll('body *')]
+                 .filter(e => e.children.length === 0 && e.textContent.includes(w))
+                 .find(e => e.tagName !== 'INPUT');
+               if (!el) return 'NOT FOUND';
+               let p = el; for (let i = 0; i < 5 && p.parentElement; i++) p = p.parentElement;
+               return p.outerHTML.slice(0, 6000); }""", words[-1])
+        (debug_dir / f"dom_{abs(hash(keyword)) % 10000}.html").write_text(html, encoding="utf-8")
+        print(f"   saved DOM sample to {debug_dir}")
     urls = []
     for i, title in enumerate(titles):
         try:
