@@ -104,7 +104,9 @@ class ChatEngine:
             return False
         top = hits[0]
         if self.retriever.dense_available and top.rank_dense is not None:
-            return top.dense >= self.s.dense_abstain_threshold or top.bm25 >= 3 * self.s.bm25_abstain_threshold
+            # dense similarity only: a lexical overlap on one generic word
+            # ("رخصة") must not override a low semantic similarity
+            return top.dense >= self.s.dense_abstain_threshold
         return top.bm25 >= self.s.bm25_abstain_threshold
 
     # --------------------------------------------------------- generation

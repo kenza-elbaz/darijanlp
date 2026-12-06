@@ -49,3 +49,23 @@ formelles (Recall@k, MRR…) viennent du jeu de test (docs/EVALUATION.md, à ven
   | rules | 0,63 | 0,81 | 0,97 | 0,78 |
   Compromis observé : abstention sur « non couverts » 7/10 (raw) → 3/10 (rules).
 - Décision de langue de réponse : 100 % sur les 100 cas « réponse » (après correction dev).
+
+## v0.4 — 06/12/2026 — premières mesures en ligne (Colab) + incident de quotas
+- **Incident :** saturation du palier gratuit (`gemini-3.8-flash` : 503 « high demand », délais de 30 s,
+  puis 429 quota ; Groq `gpt-oss-120b` : 8 000 jetons/min, < 3 réponses/min). 17 cas « dense » ont
+  silencieusement basculé en BM25 (429 sur les embeddings) → mesures faussées.
+  **Correctifs :** chaîne de repli à 4 modèles, une seule relance bornée sur 429/503 (indice « retry in Xs »),
+  délai 30 → 20 s ; en évaluation, relance des embeddings et **exclusion des cas dégradés** (drapeau
+  `dense_failed_bm25_only`) ; plus aucune génération en mode « retrieval-only » (bogue corrigé).
+- **Ablations (split test, n = 70, Hit@1) :** raw+BM25 0,37 · rules+BM25 0,63 · LLM+BM25 0,70 ·
+  raw+dense 0,86 (n = 65) · raw+hybride 0,79 · rules+hybride 0,89 · **rules+dense 0,97**.
+  Multi-tours : 0,10 sans LLM → **0,60** avec analyse LLM. Arabizi : forme la plus difficile
+  (0,50 en raw+dense → 0,86 avec translittération + glossaire).
+- **Hypothèse réfutée (ADR-06) :** la fusion hybride BM25+dense (RRF) est *moins bonne* que le dense
+  seul (0,89 vs 0,97). Décision : mode `dense` par défaut, BM25 conservé comme repli automatique.
+- **Abstention :** avec le seuil 0,55, 0/10 cas non couverts refusés. Les similarités se chevauchent
+  (répondables : 0,675–0,81 ; non couverts : 0,62–0,735) → aucun seuil ne sépare parfaitement.
+  Seuil recalibré **sur le dev uniquement** (95 % des questions dev conservées) : **0,70**.
+  Effet sur le test : 95,7 % des répondables conservées, **8/10** non couverts refusés.
+  Le reste repose sur la 2ᵉ barrière (consigne au générateur), mesurée dans le run complet.
+- Le seuil est dépendant du mode de requête (requêtes « llm » ≠ « rules ») → à revérifier.

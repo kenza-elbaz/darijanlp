@@ -34,14 +34,17 @@ class Settings(BaseSettings):
     embeddings_path: Path = ROOT / "data" / "index" / "embeddings.npy"
     top_k: int = 4
     rrf_k: int = 60
-    # Retrieval mode: "bm25", "dense" or "hybrid" (used for ablations).
-    retrieval_mode: str = "hybrid"
+    # Retrieval mode: "bm25", "dense" or "hybrid". Default "dense": best Hit@1 in
+    # the ablation (docs/CHANGELOG.md v0.4); BM25 remains the automatic fallback.
+    retrieval_mode: str = "dense"
     # Query processing: "raw", "rules" or "llm" (used for ablations).
     query_mode: str = "llm"
     # Minimum BM25 score of the best hit before we consider abstaining
     # (only used when dense retrieval is unavailable).
     bm25_abstain_threshold: float = 1.0
-    dense_abstain_threshold: float = 0.55
+    # Calibrated on the DEV split (keeps ~95% of dev answerable questions);
+    # to be re-checked for the "llm" query mode, whose queries differ.
+    dense_abstain_threshold: float = 0.70
 
     # --- Conversation & platform ---
     history_turns: int = 6

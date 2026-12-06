@@ -1,0 +1,103 @@
+{
+  "answer": {
+    "hit@1": 0.83,
+    "family@1": 0.9,
+    "hit@k": 0.94,
+    "rr": 0.876,
+    "answered": 1.0,
+    "lang_decision_ok": 1.0,
+    "n": 100
+  },
+  "answer/darija_ar": {
+    "hit@1": 0.7,
+    "family@1": 0.75,
+    "hit@k": 0.85,
+    "rr": 0.767,
+    "answered": 1.0,
+    "lang_decision_ok": 1.0,
+    "n": 20
+  },
+  "answer[test]": {
+    "hit@1": 0.786,
+    "family@1": 0.871,
+    "hit@k": 0.929,
+    "rr": 0.844,
+    "answered": 1.0,
+    "lang_decision_ok": 1.0,
+    "n": 70
+  },
+  "answer/arabizi": {
+    "hit@1": 0.6,
+    "family@1": 0.75,
+    "hit@k": 0.85,
+    "rr": 0.704,
+    "answered": 1.0,
+    "lang_decision_ok": 1.0,
+    "n": 20
+  },
+  "answer/fr": {
+    "hit@1": 0.95,
+    "family@1": 1.0,
+    "hit@k": 1.0,
+    "rr": 0.967,
+    "answered": 1.0,
+    "lang_decision_ok": 1.0,
+    "n": 20
+  },
+  "answer/en": {
+    "hit@1": 0.95,
+    "family@1": 1.0,
+    "hit@k": 1.0,
+    "rr": 0.975,
+    "answered": 1.0,
+    "lang_decision_ok": 1.0,
+    "n": 20
+  },
+  "answer/mixed": {
+    "hit@1": 0.95,
+    "family@1": 1.0,
+    "hit@k": 1.0,
+    "rr": 0.967,
+    "answered": 1.0,
+    "lang_decision_ok": 1.0,
+    "n": 20
+  },
+  "answer[dev]": {
+    "hit@1": 0.933,
+    "family@1": 0.967,
+    "hit@k": 0.967,
+    "rr": 0.95,
+    "answered": 1.0,
+    "lang_decision_ok": 1.0,
+    "n": 30
+  },
+  "not_covered": {
+    "abstained": 0.0,
+    "n": 10
+  },
+  "multi_turn": {
+    "hit@1": 0.1,
+    "family@1": 0.2,
+    "hit@k": 0.4,
+    "rr": 0.233,
+    "answered": 1.0,
+    "lang_decision_ok": 1.0,
+    "n": 10
+  },
+  "latency_ms": {
+    "p50": 117,
+    "p95": 2040
+  },
+  "flags": {
+    "no_analysis": 120
+  },
+  "config": {
+    "query_mode": "raw",
+    "retrieval_mode": "hybrid",
+    "main_model": "gemini-3.8-flash",
+    "analysis_model": "gemini-3.5-flash-lite",
+    "retrieval_only": true,
+    "dense_available": true,
+    "n_cases": 120
+  }
+}

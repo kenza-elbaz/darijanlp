@@ -1,0 +1,209 @@
+{
+  "offline_raw_bm25": {
+    "test": {
+      "hit@1": 0.371,
+      "family@1": 0.514,
+      "hit@k": 0.557,
+      "rr": 0.44,
+      "n": 70
+    },
+    "dev": {
+      "hit@1": 0.1,
+      "family@1": 0.1,
+      "hit@k": 0.167,
+      "rr": 0.122,
+      "n": 30
+    },
+    "test_hit@1_by_form": {
+      "arabizi": 0.29,
+      "darija_ar": 0.36,
+      "en": 0.29,
+      "fr": 0.43,
+      "mixed": 0.5
+    },
+    "multi_turn_hit@1": 0.1,
+    "not_covered_abstained": 0.7,
+    "cases_total": 150,
+    "excluded_dense_failures": 0
+  },
+  "offline_rules_bm25": {
+    "test": {
+      "hit@1": 0.629,
+      "family@1": 0.814,
+      "hit@k": 0.971,
+      "rr": 0.777,
+      "n": 70
+    },
+    "dev": {
+      "hit@1": 0.6,
+      "family@1": 0.9,
+      "hit@k": 0.967,
+      "rr": 0.772,
+      "n": 30
+    },
+    "test_hit@1_by_form": {
+      "arabizi": 0.64,
+      "darija_ar": 0.57,
+      "en": 0.57,
+      "fr": 0.64,
+      "mixed": 0.71
+    },
+    "multi_turn_hit@1": 0.2,
+    "not_covered_abstained": 0.3,
+    "cases_total": 150,
+    "excluded_dense_failures": 0
+  },
+  "abl_raw_dense": {
+    "test": {
+      "hit@1": 0.862,
+      "family@1": 0.908,
+      "hit@k": 0.938,
+      "rr": 0.894,
+      "n": 65
+    },
+    "dev": {
+      "hit@1": 1.0,
+      "family@1": 1.0,
+      "hit@k": 1.0,
+      "rr": 1.0,
+      "n": 18
+    },
+    "test_hit@1_by_form": {
+      "arabizi": 0.5,
+      "darija_ar": 0.92,
+      "en": 0.93,
+      "fr": 1.0,
+      "mixed": 1.0
+    },
+    "multi_turn_hit@1": 0.1,
+    "not_covered_abstained": 0.0,
+    "cases_total": 120,
+    "excluded_dense_failures": 17
+  },
+  "abl_rules_dense": {
+    "test": {
+      "hit@1": 0.971,
+      "family@1": 1.0,
+      "hit@k": 1.0,
+      "rr": 0.986,
+      "n": 70
+    },
+    "dev": {
+      "hit@1": 0.967,
+      "family@1": 1.0,
+      "hit@k": 1.0,
+      "rr": 0.983,
+      "n": 30
+    },
+    "test_hit@1_by_form": {
+      "arabizi": 0.86,
+      "darija_ar": 1.0,
+      "en": 1.0,
+      "fr": 1.0,
+      "mixed": 1.0
+    },
+    "multi_turn_hit@1": 0.1,
+    "not_covered_abstained": 0.0,
+    "cases_total": 120,
+    "excluded_dense_failures": 0
+  },
+  "abl_raw_hybrid": {
+    "test": {
+      "hit@1": 0.786,
+      "family@1": 0.871,
+      "hit@k": 0.929,
+      "rr": 0.844,
+      "n": 70
+    },
+    "dev": {
+      "hit@1": 0.933,
+      "family@1": 0.967,
+      "hit@k": 0.967,
+      "rr": 0.95,
+      "n": 30
+    },
+    "test_hit@1_by_form": {
+      "arabizi": 0.5,
+      "darija_ar": 0.64,
+      "en": 0.93,
+      "fr": 0.93,
+      "mixed": 0.93
+    },
+    "multi_turn_hit@1": 0.1,
+    "not_covered_abstained": 0.0,
+    "cases_total": 120,
+    "excluded_dense_failures": 0
+  },
+  "abl_rules_hybrid": {
+    "test": {
+      "hit@1": 0.886,
+      "family@1": 0.971,
+      "hit@k": 1.0,
+      "rr": 0.94,
+      "n": 70
+    },
+    "dev": {
+      "hit@1": 0.967,
+      "family@1": 1.0,
+      "hit@k": 1.0,
+      "rr": 0.983,
+      "n": 30
+    },
+    "test_hit@1_by_form": {
+      "arabizi": 0.71,
+      "darija_ar": 0.93,
+      "en": 0.93,
+      "fr": 0.86,
+      "mixed": 1.0
+    },
+    "multi_turn_hit@1": 0.1,
+    "not_covered_abstained": 0.0,
+    "cases_total": 120,
+    "excluded_dense_failures": 0
+  },
+  "abl_llm_bm25": {
+    "test": {
+      "hit@1": 0.7,
+      "family@1": 0.9,
+      "hit@k": 1.0,
+      "rr": 0.835,
+      "n": 70
+    },
+    "dev": {
+      "hit@1": 0.833,
+      "family@1": 1.0,
+      "hit@k": 1.0,
+      "rr": 0.917,
+      "n": 30
+    },
+    "test_hit@1_by_form": {
+      "arabizi": 0.71,
+      "darija_ar": 0.71,
+      "en": 0.64,
+      "fr": 0.71,
+      "mixed": 0.71
+    },
+    "multi_turn_hit@1": 0.6,
+    "not_covered_abstained": 0.0,
+    "cases_total": 120,
+    "excluded_dense_failures": 0
+  },
+  "abl_llm_hybrid": {
+    "test": {
+      "hit@1": 1.0,
+      "family@1": 1.0,
+      "hit@k": 1.0,
+      "rr": 1.0,
+      "n": 33
+    },
+    "test_hit@1_by_form": {
+      "arabizi": 1.0,
+      "darija_ar": 1.0,
+      "en": 1.0,
+      "fr": 1.0,
+      "mixed": 1.0
+    },
+    "cases_total": 33,
+    "excluded_dense_failures": 0
+  }
+}

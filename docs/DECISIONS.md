@@ -42,7 +42,9 @@ Statut « À valider » = hypothèse à confirmer par l'évaluation (étape 6 du
 - Fusion RRF (k = 60) : pas de calibration d'échelles de scores.
 - Une fiche = une unité de recherche (fiches courtes et autonomes).
 - Dégradation : si l'API d'embeddings échoue → BM25 seul.
-- **Statut.** À valider : ablation bm25 / dense / hybrid.
+- **Statut : RÉVISÉ par la mesure (v0.4).** Sur le split test, dense seul (Hit@1 0,97 avec
+  requêtes « rules ») > hybride RRF (0,89) > BM25 (0,63). Le BM25 dégrade la fusion sur ce corpus
+  (termes génériques partagés par toutes les fiches). Décision : `dense` par défaut, BM25 en repli.
 
 ## ADR-07 — Contrôle qualité des réponses
 1. Abstention si la confiance de recherche est faible (seuils calibrés sur un jeu de développement).
