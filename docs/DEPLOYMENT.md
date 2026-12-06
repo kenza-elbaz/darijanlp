@@ -6,8 +6,10 @@ le 06/12/2026. Contrainte du projet : budget nul, aucune carte. Vercel Hobby et 
 gratuits sans carte.
 
 ## Architecture déployée
-- **Vercel (Hobby)** : l'application FastAPI s'exécute en **fonction serverless** Python
-  (`api/index.py`, toutes les routes réécrites vers elle par `vercel.json`, durée max. 60 s).
+- **Vercel (Hobby)** : l'application FastAPI s'exécute en **fonction serverless** Python. Le preset
+  FastAPI détecte automatiquement l'instance `app` dans `app/main.py` ; `vercel.json` fixe seulement
+  la durée maximale (60 s). Une première version réécrivait toutes les routes vers `/api/index` :
+  Vercel transmet alors le chemin réécrit et toutes les routes répondaient 404 (corrigé).
   Déploiement continu depuis la branche `dev` du dépôt GitHub (chaque push redéploie).
 - **Neon (Free)** : PostgreSQL serverless (conversations, messages caviardés, avis, signalements).
   Mise en veille après 5 min d'inactivité, réveil en quelques centaines de ms.
