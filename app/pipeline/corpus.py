@@ -38,6 +38,11 @@ class Procedure:
             self.delay, self.cost,
         ])
 
+    def display_delay(self) -> str:
+        # the portal writes "0 يوما" for procedures delivered on the spot
+        d = self.delay.strip()
+        return "فوري (في الحين)" if d.startswith("0 ") or d == "0" else d
+
     def context_block(self, label: str) -> str:
         """Structured text given to the LLM as grounding context."""
         docs = "\n".join(f"  - {d}" for d in self.documents) or "  - (غير محدد)"
@@ -48,7 +53,7 @@ class Procedure:
             f"الوثائق المطلوبة:\n{docs}\n"
             f"مكان إيداع الطلب: {'، '.join(self.receiving_office) or '-'}\n"
             f"الجهة المسلمة: {'، '.join(self.issuing_office) or '-'}\n"
-            f"آجال المعالجة: {self.delay or '-'}\n"
+            f"آجال المعالجة: {self.display_delay() or '-'}\n"
             f"التكلفة: {self.cost or '-'}\n"
             f"المصدر: {self.url}"
         )

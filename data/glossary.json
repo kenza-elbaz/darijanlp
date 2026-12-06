@@ -1,28 +1,403 @@
 [
-  {"msa": "البطاقة الوطنية للتعريف الإلكترونية", "variants": ["لاكارط", "لاكارت ناسيونال", "البطاقة الوطنية", "لبطاقة", "lbitaka", "lbitaqa", "la carte", "lacarte", "lakart", "carte nationale", "cin", "cnie", "carte d'identité", "national id", "id card", "identity card"]},
-  {"msa": "جواز السفر البيومتري", "variants": ["الباسبور", "لباسبور", "الپاسپور", "paspor", "pasport", "passpor", "lpaspor", "lpasspor", "lpassport", "passeport", "passport"]},
-  {"msa": "نسخة موجزة من رسم الولادة", "variants": ["عقد الازدياد", "عقد الزيادة", "شهادة الميلاد", "رسم الولادة", "3a9d lizdiyad", "3a9d zyada", "3a9d lzdyad", "extrait d'acte de naissance", "acte de naissance", "birth certificate"]},
-  {"msa": "شهادة السوابق العدلية بطاقة السجل العدلي", "variants": ["فيش انطروبومتريك", "لافيش", "السجل العدلي", "casier", "casier judiciaire", "fiche anthropometrique", "fiche anthropométrique", "lfiche", "criminal record", "police record"]},
-  {"msa": "شهادة الإقامة", "variants": ["شهادة السكنى", "certificat de résidence", "certificat de residence", "residence certificate", "chahadat sokna", "chahadat l9ama"]},
-  {"msa": "رخصة السياقة", "variants": ["البيرمي", "لبيرمي", "permis", "permis de conduire", "lpermis", "driving license", "driving licence", "driver license"]},
-  {"msa": "عقد الزواج", "variants": ["عقد النكاح", "رسم الزواج", "3a9d zwaj", "acte de mariage", "contrat de mariage", "marriage certificate"]},
-  {"msa": "الدفتر العائلي", "variants": ["الكناش", "كناش الحالة المدنية", "lknach", "knach", "livret de famille", "family booklet", "family record book"]},
-  {"msa": "تصحيح الإمضاء", "variants": ["تصحيح الامضاء", "légalisation", "legalisation", "légalisation de signature", "signature legalization", "tas7i7 l2imda2", "tasdi9"]},
-  {"msa": "التصديق على مطابقة نسخ الوثائق لأصولها", "variants": ["مطابقة الأصل", "copie conforme", "certified copy", "mota9a l2asl"]},
-  {"msa": "شهادة الحياة", "variants": ["certificat de vie", "life certificate", "chahadat l7ayat"]},
-  {"msa": "شهادة العزوبة", "variants": ["certificat de célibat", "certificat de celibat", "single status certificate", "chahadat l3azoba"]},
-  {"msa": "الصندوق الوطني للضمان الاجتماعي", "variants": ["الضمان الاجتماعي", "السي إن إس إس", "cnss", "sécurité sociale", "securite sociale", "social security"]},
-  {"msa": "التأمين الإجباري الأساسي عن المرض", "variants": ["لامو", "التغطية الصحية", "amo", "assurance maladie", "health insurance"]},
-  {"msa": "التسجيل في اللوائح الانتخابية", "variants": ["listes électorales", "inscription électorale", "electoral roll", "voter registration"]},
-  {"msa": "تسجيل المولود في سجلات الحالة المدنية", "variants": ["تسجيل الولد", "تسجيل الدري", "تسجيل الوليد", "déclaration de naissance", "inscription de naissance", "birth registration", "tsjil lwlid", "tsjil drri"]},
-  {"msa": "رخصة البناء", "variants": ["لوطوريزاسيون", "permis de construire", "autorisation de construire", "building permit", "rokhsat lbina2"]},
-  {"msa": "البطاقة الرمادية شهادة تسجيل السيارة", "variants": ["لاكارط گريز", "الكارط گريز", "carte grise", "vehicle registration", "lcarte grise"]},
-  {"msa": "واجبات التنبر", "variants": ["التمبر", "تمبر", "timbre", "timbre fiscal", "tax stamp", "tambr", "tembr"]},
-  {"msa": "المديرية العامة للأمن الوطني", "variants": ["البوليس", "الكوميسارية", "lbolis", "lkomisarya", "commissariat", "police", "dgsn"]},
-  {"msa": "الوكالة الحضرية الملحقة الإدارية المقاطعة", "variants": ["المقاطعة", "القايد", "لمقاطعة", "lmo9ata3a", "l9aid", "caidat", "arrondissement", "annexe administrative"]},
-  {"msa": "مدة معالجة الطلب", "variants": ["شحال كتاخد", "شحال ديال الوقت", "chhal katakhod", "ch7al dyal lw9t", "délai", "delai", "combien de temps", "how long"]},
-  {"msa": "التكلفة الرسوم", "variants": ["شحال كتسوا", "شحال الثمن", "بشحال", "chhal katswa", "b ch7al", "bchhal", "combien ça coûte", "combien coute", "prix", "frais", "how much", "cost", "fee"]},
-  {"msa": "الوثائق المطلوبة", "variants": ["الوراق", "لوراق", "شنو خاصني", "lwra9", "lwraq", "chno khassni", "papiers", "documents", "pièces", "pieces", "required documents"]},
-  {"msa": "تجديد", "variants": ["نجدد", "تجديد", "njded", "njdded", "tajdid", "renouveler", "renouvellement", "renew", "renewal"]},
-  {"msa": "ضياع", "variants": ["ضاع", "ضاعت", "تودرات", "twdrat", "dda3t", "da3t", "perdu", "perte", "lost"]}
+ {
+  "msa": "البطاقة الوطنية للتعريف الإلكترونية",
+  "variants": [
+   "لاكارط",
+   "لاكارت ناسيونال",
+   "البطاقة الوطنية",
+   "لبطاقة",
+   "lbitaka",
+   "lbitaqa",
+   "la carte",
+   "lacarte",
+   "lakart",
+   "carte nationale",
+   "cin",
+   "cnie",
+   "carte d'identité",
+   "national id",
+   "id card",
+   "identity card"
+  ]
+ },
+ {
+  "msa": "جواز السفر البيومتري",
+  "variants": [
+   "الباسبور",
+   "لباسبور",
+   "الپاسپور",
+   "paspor",
+   "pasport",
+   "passpor",
+   "lpaspor",
+   "lpasspor",
+   "lpassport",
+   "passeport",
+   "passport"
+  ]
+ },
+ {
+  "msa": "نسخة موجزة من رسم الولادة",
+  "variants": [
+   "عقد الازدياد",
+   "عقد الزيادة",
+   "شهادة الميلاد",
+   "رسم الولادة",
+   "3a9d lizdiyad",
+   "3a9d zyada",
+   "3a9d lzdyad",
+   "extrait d'acte de naissance",
+   "acte de naissance",
+   "birth certificate"
+  ]
+ },
+ {
+  "msa": "شهادة السوابق العدلية بطاقة السجل العدلي",
+  "variants": [
+   "فيش انطروبومتريك",
+   "لافيش",
+   "السجل العدلي",
+   "casier",
+   "casier judiciaire",
+   "fiche anthropometrique",
+   "fiche anthropométrique",
+   "lfiche",
+   "criminal record",
+   "police record"
+  ]
+ },
+ {
+  "msa": "شهادة الإقامة",
+  "variants": [
+   "شهادة السكنى",
+   "certificat de résidence",
+   "certificat de residence",
+   "residence certificate",
+   "chahadat sokna",
+   "chahadat l9ama"
+  ]
+ },
+ {
+  "msa": "رخصة السياقة",
+  "variants": [
+   "البيرمي",
+   "لبيرمي",
+   "permis",
+   "permis de conduire",
+   "lpermis",
+   "driving license",
+   "driving licence",
+   "driver license"
+  ]
+ },
+ {
+  "msa": "عقد الزواج",
+  "variants": [
+   "عقد النكاح",
+   "رسم الزواج",
+   "3a9d zwaj",
+   "acte de mariage",
+   "contrat de mariage",
+   "marriage certificate"
+  ]
+ },
+ {
+  "msa": "الدفتر العائلي",
+  "variants": [
+   "الكناش",
+   "كناش الحالة المدنية",
+   "lknach",
+   "knach",
+   "livret de famille",
+   "family booklet",
+   "family record book"
+  ]
+ },
+ {
+  "msa": "تصحيح الإمضاء",
+  "variants": [
+   "تصحيح الامضاء",
+   "légalisation",
+   "legalisation",
+   "légalisation de signature",
+   "signature legalization",
+   "tas7i7 l2imda2",
+   "tasdi9"
+  ]
+ },
+ {
+  "msa": "التصديق على مطابقة نسخ الوثائق لأصولها",
+  "variants": [
+   "مطابقة الأصل",
+   "copie conforme",
+   "certified copy",
+   "mota9a l2asl"
+  ]
+ },
+ {
+  "msa": "شهادة الحياة",
+  "variants": [
+   "certificat de vie",
+   "life certificate",
+   "chahadat l7ayat"
+  ]
+ },
+ {
+  "msa": "شهادة العزوبة",
+  "variants": [
+   "certificat de célibat",
+   "certificat de celibat",
+   "single status certificate",
+   "chahadat l3azoba"
+  ]
+ },
+ {
+  "msa": "الصندوق الوطني للضمان الاجتماعي",
+  "variants": [
+   "الضمان الاجتماعي",
+   "السي إن إس إس",
+   "cnss",
+   "sécurité sociale",
+   "securite sociale",
+   "social security"
+  ]
+ },
+ {
+  "msa": "التأمين الإجباري الأساسي عن المرض",
+  "variants": [
+   "لامو",
+   "التغطية الصحية",
+   "amo",
+   "assurance maladie",
+   "health insurance"
+  ]
+ },
+ {
+  "msa": "التسجيل في اللوائح الانتخابية",
+  "variants": [
+   "listes électorales",
+   "inscription électorale",
+   "electoral roll",
+   "voter registration"
+  ]
+ },
+ {
+  "msa": "تسجيل المولود في سجلات الحالة المدنية",
+  "variants": [
+   "تسجيل الولد",
+   "تسجيل الدري",
+   "تسجيل الوليد",
+   "déclaration de naissance",
+   "inscription de naissance",
+   "birth registration",
+   "tsjil lwlid",
+   "tsjil drri"
+  ]
+ },
+ {
+  "msa": "رخصة البناء",
+  "variants": [
+   "لوطوريزاسيون",
+   "permis de construire",
+   "autorisation de construire",
+   "building permit",
+   "rokhsat lbina2"
+  ]
+ },
+ {
+  "msa": "البطاقة الرمادية شهادة تسجيل السيارة",
+  "variants": [
+   "لاكارط گريز",
+   "الكارط گريز",
+   "carte grise",
+   "vehicle registration",
+   "lcarte grise"
+  ]
+ },
+ {
+  "msa": "واجبات التنبر",
+  "variants": [
+   "التمبر",
+   "تمبر",
+   "timbre",
+   "timbre fiscal",
+   "tax stamp",
+   "tambr",
+   "tembr"
+  ]
+ },
+ {
+  "msa": "المديرية العامة للأمن الوطني",
+  "variants": [
+   "البوليس",
+   "الكوميسارية",
+   "lbolis",
+   "lkomisarya",
+   "commissariat",
+   "police",
+   "dgsn"
+  ]
+ },
+ {
+  "msa": "الوكالة الحضرية الملحقة الإدارية المقاطعة",
+  "variants": [
+   "المقاطعة",
+   "القايد",
+   "لمقاطعة",
+   "lmo9ata3a",
+   "l9aid",
+   "caidat",
+   "arrondissement",
+   "annexe administrative"
+  ]
+ },
+ {
+  "msa": "مدة معالجة الطلب",
+  "variants": [
+   "شحال كتاخد",
+   "شحال ديال الوقت",
+   "chhal katakhod",
+   "ch7al dyal lw9t",
+   "délai",
+   "delai",
+   "combien de temps",
+   "how long"
+  ]
+ },
+ {
+  "msa": "التكلفة الرسوم",
+  "variants": [
+   "شحال كتسوا",
+   "شحال الثمن",
+   "بشحال",
+   "chhal katswa",
+   "b ch7al",
+   "bchhal",
+   "combien ça coûte",
+   "combien coute",
+   "prix",
+   "frais",
+   "how much",
+   "cost",
+   "fee"
+  ]
+ },
+ {
+  "msa": "الوثائق المطلوبة",
+  "variants": [
+   "الوراق",
+   "لوراق",
+   "شنو خاصني",
+   "lwra9",
+   "lwraq",
+   "chno khassni",
+   "papiers",
+   "documents",
+   "pièces",
+   "pieces",
+   "required documents"
+  ]
+ },
+ {
+  "msa": "تجديد",
+  "variants": [
+   "نجدد",
+   "تجديد",
+   "njded",
+   "njdded",
+   "tajdid",
+   "renouveler",
+   "renouvellement",
+   "renew",
+   "renewal"
+  ]
+ },
+ {
+  "msa": "ضياع",
+  "variants": [
+   "ضاع",
+   "ضاعت",
+   "تودرات",
+   "twdrat",
+   "dda3t",
+   "da3t",
+   "perdu",
+   "perte",
+   "lost"
+  ]
+ },
+ {
+  "msa": "شهادة الوفاة",
+  "variants": [
+   "شهادة الوفاة",
+   "chahadat lwafat",
+   "chahadat lwafa",
+   "certificat de décès",
+   "certificat de deces",
+   "acte de décès",
+   "death certificate"
+  ]
+ },
+ {
+  "msa": "رخصة الإصلاح",
+  "variants": [
+   "رخصة الإصلاح",
+   "نصلح الدار",
+   "rokhsat l2isla7",
+   "nsl7 dar",
+   "travaux de réparation",
+   "autorisation de réparation",
+   "réparation",
+   "repair permit",
+   "repair works"
+  ]
+ },
+ {
+  "msa": "شهادة التسجيل في اللوائح الانتخابية العامة",
+  "variants": [
+   "اللوائح الانتخابية",
+   "lawa2i7 lintikhabiya",
+   "inscription électorale",
+   "attestation d'inscription",
+   "listes électorales",
+   "electoral rolls",
+   "electoral roll",
+   "electoral register"
+  ]
+ },
+ {
+  "msa": "شهادة الإقامة المسلمة من طرف مصالح الدرك الملكي",
+  "variants": [
+   "الدرك",
+   "الجدارمية",
+   "jadarmiya",
+   "jadarmia",
+   "gendarmerie"
+  ]
+ },
+ {
+  "msa": "الحصول على الدفتر العائلي",
+  "variants": [
+   "تزوجت",
+   "زواج جديد",
+   "tzwjt",
+   "après le mariage",
+   "after getting married"
+  ]
+ },
+ {
+  "msa": "المغاربة المقيمون بالخارج القنصلية",
+  "variants": [
+   "فالخارج",
+   "فالقنصلية",
+   "f lkharij",
+   "l9onsoliya",
+   "consulat",
+   "consulate",
+   "à l'étranger",
+   "l'étranger",
+   "abroad",
+   "mre"
+  ]
+ }
 ]

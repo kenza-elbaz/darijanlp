@@ -30,3 +30,22 @@ formelles (Recall@k, MRR…) viennent du jeu de test (docs/EVALUATION.md, à ven
 - **Constat factuel :** la fiche officielle arabe de la CNIE indique « 30 يوما » ; l'Assistant Idarati
   a répondu 10 jours (résidents) / 30 jours (MRE). Divergence entre l'assistant officiel et sa propre
   fiche, à mentionner prudemment.
+
+## v0.3 — 06/12/2026 — corpus 40 fiches + jeu de test + premières mesures
+- Collecte complémentaire (+6 fiches). Constat : le portail ne publie pas (sous ces intitulés) le
+  casier judiciaire ni la déclaration de naissance **pour les résidents au Maroc** — seulement pour les
+  MRE. Ces besoins deviennent des cas « non couverts » (l'assistant doit s'abstenir).
+- Jeu de test : 150 cas (100 « réponse » = 20 besoins × 5 formes ; 10 non couverts ; 12 hors
+  domaine ; 8 ambigus ; 10 adversariaux ; 10 multi-tours). Brouillon à valider par les locuteurs natifs.
+- **Protocole :** séparation dev / test par besoin (6 besoins de dev utilisés pour corriger glossaire et
+  détecteur ; 14 besoins de test jamais utilisés pour régler le système). Métrique « famille » ajoutée
+  (bonne procédure, mauvaise variante : MRE/résident, original/duplicata).
+- Corrections dérivées du dev : glossaire (+6 entrées), marqueurs darija (+18). Une première version
+  de l'entrée « MRE » contenait des expressions copiées de requêtes de test → retirées (fuite).
+- **Mesures hors ligne (BM25 seul, sans LLM), split test, n = 70 :**
+  | Mode requête | Hit@1 | Famille@1 | Hit@4 | MRR |
+  |---|---|---|---|---|
+  | raw | 0,37 | 0,51 | 0,56 | 0,44 |
+  | rules | 0,63 | 0,81 | 0,97 | 0,78 |
+  Compromis observé : abstention sur « non couverts » 7/10 (raw) → 3/10 (rules).
+- Décision de langue de réponse : 100 % sur les 100 cas « réponse » (après correction dev).

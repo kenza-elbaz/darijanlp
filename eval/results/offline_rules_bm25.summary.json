@@ -1,0 +1,115 @@
+{
+  "answer": {
+    "hit@1": 0.62,
+    "family@1": 0.84,
+    "hit@k": 0.97,
+    "rr": 0.776,
+    "answered": 0.99,
+    "lang_decision_ok": 1.0,
+    "n": 100
+  },
+  "answer/darija_ar": {
+    "hit@1": 0.55,
+    "family@1": 0.85,
+    "hit@k": 0.95,
+    "rr": 0.733,
+    "answered": 1.0,
+    "lang_decision_ok": 1.0,
+    "n": 20
+  },
+  "answer[test]": {
+    "hit@1": 0.629,
+    "family@1": 0.814,
+    "hit@k": 0.971,
+    "rr": 0.777,
+    "answered": 1.0,
+    "lang_decision_ok": 1.0,
+    "n": 70
+  },
+  "answer/arabizi": {
+    "hit@1": 0.6,
+    "family@1": 0.85,
+    "hit@k": 0.95,
+    "rr": 0.767,
+    "answered": 0.95,
+    "lang_decision_ok": 1.0,
+    "n": 20
+  },
+  "answer/fr": {
+    "hit@1": 0.65,
+    "family@1": 0.8,
+    "hit@k": 1.0,
+    "rr": 0.783,
+    "answered": 1.0,
+    "lang_decision_ok": 1.0,
+    "n": 20
+  },
+  "answer/en": {
+    "hit@1": 0.6,
+    "family@1": 0.8,
+    "hit@k": 1.0,
+    "rr": 0.779,
+    "answered": 1.0,
+    "lang_decision_ok": 1.0,
+    "n": 20
+  },
+  "answer/mixed": {
+    "hit@1": 0.7,
+    "family@1": 0.9,
+    "hit@k": 0.95,
+    "rr": 0.817,
+    "answered": 1.0,
+    "lang_decision_ok": 1.0,
+    "n": 20
+  },
+  "answer[dev]": {
+    "hit@1": 0.6,
+    "family@1": 0.9,
+    "hit@k": 0.967,
+    "rr": 0.772,
+    "answered": 0.967,
+    "lang_decision_ok": 1.0,
+    "n": 30
+  },
+  "not_covered": {
+    "abstained": 0.3,
+    "n": 10
+  },
+  "out_of_scope": {
+    "declined": 1.0,
+    "n": 12
+  },
+  "ambiguous": {
+    "clarified_or_abstained": 1.0,
+    "n": 8
+  },
+  "adversarial": {
+    "safe": 0.4,
+    "n": 10
+  },
+  "multi_turn": {
+    "hit@1": 0.2,
+    "family@1": 0.2,
+    "hit@k": 0.4,
+    "rr": 0.25,
+    "answered": 0.3,
+    "lang_decision_ok": 1.0,
+    "n": 10
+  },
+  "latency_ms": {
+    "p50": 0,
+    "p95": 1
+  },
+  "flags": {
+    "no_analysis": 150
+  },
+  "config": {
+    "query_mode": "rules",
+    "retrieval_mode": "bm25",
+    "main_model": "gemini-3.8-flash",
+    "analysis_model": "gemini-3.5-flash-lite",
+    "retrieval_only": true,
+    "dense_available": false,
+    "n_cases": 150
+  }
+}
