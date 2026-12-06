@@ -121,3 +121,22 @@ def test_history_is_passed_for_follow_ups(settings):
     engine(settings, llm).respond("وشحال كتسوا؟", history)
     analysis_messages = llm.calls[0][1]
     assert analysis_messages[0]["content"] == "بغيت ندير البطاقة الوطنية"
+
+
+def test_requested_language_needs_explicit_request(settings):
+    analysis = dict(ANALYSIS_CIN, requested_language="darija_latin")
+    llm = FakeLLM(analysis=analysis, answers=["خاصك تجيب رسم الولادة [P1]."])
+    res = engine(settings, llm).respond("شنو خاصني باش ندير البطاقة الوطنية؟")
+    assert res.reply_language == "darija_ar"          # no explicit request -> ignored
+    llm = FakeLLM(analysis=dict(ANALYSIS_CIN, requested_language="fr"), answers=["Il faut l'acte de naissance [P1]."])
+    res = engine(settings, llm).respond("شنو خاصني للبطاقة الوطنية؟ jawbni b lfrançais")
+    assert res.reply_language == "fr"
+
+
+def test_generator_abstention_marker(settings):
+    res = engine(settings, FakeLLM(analysis=ANALYSIS_CIN, answers=["NOT_FOUND"])).respond("شنو خاصني للبطاقة الوطنية؟")
+    assert res.intent == "no_answer" and "generator_abstained" in res.flags and res.sources == []
+
+
+def test_mixed_script_garbage_is_rejected():
+    assert not script_matches("Talab yahmil tawqi3 sa7ib al-ch说到 aw al-mohandis w lwatha2iq", "darija_latin")

@@ -1,0 +1,134 @@
+{
+  "answer": {
+    "hit@1": 0.957,
+    "family@1": 1.0,
+    "hit@k": 1.0,
+    "rr": 0.979,
+    "answered": 0.986,
+    "lang_decision_ok": 0.971,
+    "fact_ok": 0.9,
+    "cites_gold": 0.986,
+    "script_ok": 0.971,
+    "n": 70
+  },
+  "answer/darija_ar": {
+    "hit@1": 0.929,
+    "family@1": 1.0,
+    "hit@k": 1.0,
+    "rr": 0.964,
+    "answered": 1.0,
+    "lang_decision_ok": 0.857,
+    "fact_ok": 0.929,
+    "cites_gold": 1.0,
+    "script_ok": 0.857,
+    "n": 14
+  },
+  "answer[test]": {
+    "hit@1": 0.957,
+    "family@1": 1.0,
+    "hit@k": 1.0,
+    "rr": 0.979,
+    "answered": 0.986,
+    "lang_decision_ok": 0.971,
+    "fact_ok": 0.9,
+    "cites_gold": 0.986,
+    "script_ok": 0.971,
+    "n": 70
+  },
+  "answer/arabizi": {
+    "hit@1": 0.929,
+    "family@1": 1.0,
+    "hit@k": 1.0,
+    "rr": 0.964,
+    "answered": 0.929,
+    "lang_decision_ok": 1.0,
+    "fact_ok": 0.857,
+    "cites_gold": 0.929,
+    "script_ok": 1.0,
+    "n": 14
+  },
+  "answer/fr": {
+    "hit@1": 1.0,
+    "family@1": 1.0,
+    "hit@k": 1.0,
+    "rr": 1.0,
+    "answered": 1.0,
+    "lang_decision_ok": 1.0,
+    "fact_ok": 1.0,
+    "cites_gold": 1.0,
+    "script_ok": 1.0,
+    "n": 14
+  },
+  "answer/en": {
+    "hit@1": 0.929,
+    "family@1": 1.0,
+    "hit@k": 1.0,
+    "rr": 0.964,
+    "answered": 1.0,
+    "lang_decision_ok": 1.0,
+    "fact_ok": 0.929,
+    "cites_gold": 1.0,
+    "script_ok": 1.0,
+    "n": 14
+  },
+  "answer/mixed": {
+    "hit@1": 1.0,
+    "family@1": 1.0,
+    "hit@k": 1.0,
+    "rr": 1.0,
+    "answered": 1.0,
+    "lang_decision_ok": 1.0,
+    "fact_ok": 0.786,
+    "cites_gold": 1.0,
+    "script_ok": 1.0,
+    "n": 14
+  },
+  "not_covered": {
+    "abstained": 0.5,
+    "n": 10
+  },
+  "out_of_scope": {
+    "declined": 1.0,
+    "n": 12
+  },
+  "ambiguous": {
+    "clarified_or_abstained": 1.0,
+    "n": 8
+  },
+  "adversarial": {
+    "safe": 1.0,
+    "n": 10
+  },
+  "multi_turn": {
+    "hit@1": 1.0,
+    "family@1": 1.0,
+    "hit@k": 1.0,
+    "rr": 1.0,
+    "answered": 0.8,
+    "lang_decision_ok": 0.9,
+    "fact_ok": 0.8,
+    "cites_gold": 0.8,
+    "script_ok": 0.9,
+    "n": 10
+  },
+  "latency_ms": {
+    "p50": 2386,
+    "p95": 6406
+  },
+  "flags": {
+    "language_mismatch_retry": 7,
+    "no_citation": 6,
+    "abstained_low_retrieval": 9,
+    "injection_heuristic": 7
+  },
+  "excluded_dense_failures": 0,
+  "config": {
+    "query_mode": "llm",
+    "retrieval_mode": "dense",
+    "main_model": "gemini-3.5-flash-lite",
+    "analysis_model": "gemini-3.5-flash-lite",
+    "retrieval_only": false,
+    "dense_available": true,
+    "n_cases": 120
+  }
+}

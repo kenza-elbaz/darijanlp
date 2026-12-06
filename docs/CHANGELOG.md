@@ -73,3 +73,17 @@ formelles (Recall@k, MRR…) viennent du jeu de test (docs/EVALUATION.md, à ven
   **20 req/jour** → inutilisable ; `gemini-3.5-flash-lite` = 15 req/min, 500 req/jour → modèle principal
   (analyse + génération), repli Groq. Le run complet est limité au split **test** (120 cas, ~240 appels)
   pour tenir dans le quota restant du jour.
+
+## v0.5 — 06/12/2026 — run complet v1 (split test) + corrections issues de l'analyse d'erreurs
+**Run full_v1_test** (gemini-3.5-flash-lite, analyse LLM + dense, 120 cas) :
+Hit@1 0,957 · famille 1,00 · fait clé 0,90 auto / **0,957 adjugé** · source citée 0,986 ·
+hors domaine 12/12 · ambigus 8/8 · adversariaux 10/10 · non couverts 5/10 auto / **8/10 adjugé** ·
+latence médiane 2,4 s, p95 6,4 s. Détail : `eval/results/full_v1_test.adjudication.md`.
+Corrections :
+1. Changement de langue honoré **seulement sur demande explicite** (verbe + nom de langue) — le LLM
+   d'analyse imposait l'arabizi à des questions en graphie arabe (3 cas).
+2. Marqueur **`NOT_FOUND`** : le générateur signale explicitement l'absence de fiche adaptée (ex. résident
+   vs MRE) → abstention mesurable et réponse standardisée.
+3. Rejet des réponses contenant des caractères d'une écriture étrangère (CJK observé) → régénération.
+4. Consigne arabizi : contre-exemple « arabe standard translittéré » à éviter.
+5. À faire : recalibrer le seuil d'abstention sur le dev en mode « llm » (3 abstentions à tort).

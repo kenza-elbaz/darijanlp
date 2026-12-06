@@ -30,6 +30,23 @@ from .retrieval import Hit, HybridRetriever
 
 log = logging.getLogger(__name__)
 _CITATION = re.compile(r"\[P(\d+)\]")
+# A language switch is honoured only if the user explicitly asks for one; the
+# analysis LLM was observed (v1 run) to fill `requested_language` on its own.
+_LANG_VERB = re.compile(r"(jaw?e?b|r[ée]pon|answer|reply|respond|write|kteb|ktb|hder|hdr|tkallam|parle|"
+                        r"جاوب|كتب|هضر|تكلم|رد علي)", re.I)
+_LANG_NAME = re.compile(r"(darija|fran[cç]ais|fransawiya|french|english|anglais|nglizi|3arbiya|arabe|arabic|latin|"
+                        r"الدارجة|العربية|الفرنسية|الفرنساوية|الإنجليزية|النجليزية)", re.I)
+
+
+class _ExplicitLang:
+    @staticmethod
+    def search(text: str) -> bool:
+        return bool(_LANG_VERB.search(text) and _LANG_NAME.search(text))
+
+
+_EXPLICIT_LANG = _ExplicitLang()
+_NOT_FOUND = "NOT_FOUND"
+_CJK = re.compile(r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af]")
 _LATIN = re.compile(r"[A-Za-z]")
 
 
@@ -52,7 +69,11 @@ class ChatResult:
 
 
 def script_matches(text: str, language: str) -> bool:
-    """Check that the reply is written in the script expected for `language`."""
+    """Check that the reply is written in the script expected for `language`
+    and contains no stray characters from unrelated scripts (observed: a CJK
+    token inside a Darija answer in the v1 run)."""
+    if _CJK.search(text):
+        return False
     letters = [c for c in text if c.isalpha()]
     if len(letters) < 10:
         return True
@@ -151,7 +172,7 @@ class ChatEngine:
 
         analysis = self.analyse(message, history)
         flags = [] if analysis or self.s.query_mode != "llm" else ["analysis_fallback_rules"]
-        if analysis and lang_pref not in REPLY_LANGUAGES:
+        if analysis and lang_pref not in REPLY_LANGUAGES and _EXPLICIT_LANG.search(message):
             requested = analysis.get("requested_language")
             if requested in REPLY_LANGUAGES:
                 lang = requested
@@ -188,6 +209,11 @@ class ChatEngine:
             answer, provider, model = self.degraded_answer(hits[0], lang), None, None
             flags.append("degraded_mode")
 
+        if _NOT_FOUND in answer[:40] or answer.strip() == _NOT_FOUND:
+            return done(ChatResult(prompts.NO_CONTEXT_REPLY[lang], lang, "no_answer",
+                                   analysis=analysis, retrieval=retrieval_log,
+                                   flags=flags + ["generator_abstained"],
+                                   provider=provider, model=model))
         cited = {int(n) for n in _CITATION.findall(answer)}
         if not cited:
             flags.append("no_citation")
