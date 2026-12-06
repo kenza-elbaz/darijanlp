@@ -103,9 +103,12 @@ async def run_search(page, keyword: str):
     await box.type(keyword, delay=40)      # real key events: the site filters as you type
     await box.press("Enter")
     await page.wait_for_timeout(3500)
-    # innermost element that contains both the search box and a list = results column
-    container = page.locator("div", has=box).filter(has=page.locator("ul li")).last
-    return container.locator("ul > li")
+    # Result items are the innermost <li> whose text contains one of the searched
+    # words (>= 4 letters). Menu / carousel items never contain them.
+    words = [w for w in keyword.split() if len(w) >= 4] or [keyword]
+    pattern = re.compile("|".join(re.escape(w) for w in words))
+    return (page.locator("li").filter(has_text=pattern)
+            .filter(has_not=page.locator("li")))
 
 
 async def search_urls(page, keyword: str, limit: int, debug_dir: Path | None = None) -> list[str]:
