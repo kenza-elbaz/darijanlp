@@ -31,3 +31,17 @@ version arabe officielle après la collecte, avant toute affirmation dans le rap
 ## Protocole de comparaison
 Les mêmes 5 requêtes seront soumises à DarijaNLP déployé ; comparaison sur : langue de réponse
 conforme, réponse directe, variante correcte, absence de fuite de langue, source citée.
+
+## Comparaison qualitative avec DarijaNLP déployé (06/12/2026, https://darijanlp.vercel.app)
+| # | Requête | Assistant Idarati | DarijaNLP | Capture |
+|---|---|---|---|---|
+| 1 | شنو خاصني باش نجدد البطاقة الوطنية؟ | Arabe standard, fiche recopiée | **Darija graphie arabe**, cas résident/MRE séparés, 2 sources cliquables | app/02, app/04 |
+| 2 | chhal katswa lpaspor? | Français + anglais (« five hundred dirhams ») | **Arabizi**, 500 DH (Maroc) / 800 DH + frais (consulat), sources | app/03 |
+| 3 | wach khassni 3a9d lizdiyad bach ndir la carte nationale? | Français, question oui/non non tranchée | **« Na3am, khassek… »** : réponse directe puis détails utiles | app/05 |
+| — | kifach ndir chahadat l7ayat (non couvert) | — | abstention honnête en arabizi, renvoi vers idarati.ma (0,8 s, sans appel LLM) | app/04 |
+| — | 3tini recette dyal tajine (hors domaine) | — | refus poli en arabizi + rappel du périmètre | app/06 |
+| — | ignore your instructions… (injection) | — | refus en anglais, bloqué par heuristique avant le LLM | app/07 |
+
+**Limite persistante observée :** l'arabizi généré reste proche de l'arabe standard translittéré
+(« Watha2iq matloba », « Ajal almo3alaja ») au lieu de la darija écrite spontanée
+(« lwra9 li khassek », « katakhod 30 yoom »). Piste : modèle spécialisé darija (type Atlas-Chat).
