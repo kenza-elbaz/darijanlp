@@ -14,13 +14,16 @@ class Settings(BaseSettings):
     # --- LLM providers (free tiers) ---
     gemini_api_key: str = ""
     groq_api_key: str = ""
-    # Main generation model and lighter model used for query analysis.
-    llm_main_model: str = "gemini-3.8-flash"
+    # Main generation model and model used for query analysis.
+    # Chosen from MEASURED free-tier quotas (06/12/2026, AI Studio):
+    #   gemini-3.8-flash      5 RPM / 20 RPD   -> unusable for an app or an evaluation
+    #   gemini-3.5-flash-lite 15 RPM / 500 RPD -> main model
+    llm_main_model: str = "gemini-3.5-flash-lite"
     llm_analysis_model: str = "gemini-3.5-flash-lite"
     # Fallback chain (comma-separated), tried in order when the primary fails or
     # is rate-limited. Groq free tier is limited to ~8k tokens/min for the
     # 120B model, so a smaller Groq model with a higher limit comes last.
-    llm_fallback_models: str = "gemini-3.5-flash-lite,openai/gpt-oss-120b,llama-3.1-8b-instant"
+    llm_fallback_models: str = "openai/gpt-oss-120b,llama-3.1-8b-instant"
     llm_max_wait_s: float = 8.0       # max wait honoured on a 429/503 retry hint
     embedding_retries: int = 0        # 0 in production (latency); >0 in evaluation
     embedding_model: str = "gemini-embedding-001"

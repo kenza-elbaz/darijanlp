@@ -69,3 +69,7 @@ formelles (Recall@k, MRR…) viennent du jeu de test (docs/EVALUATION.md, à ven
   Effet sur le test : 95,7 % des répondables conservées, **8/10** non couverts refusés.
   Le reste repose sur la 2ᵉ barrière (consigne au générateur), mesurée dans le run complet.
 - Le seuil est dépendant du mode de requête (requêtes « llm » ≠ « rules ») → à revérifier.
+- **Choix du modèle par les quotas mesurés (capture AI Studio, 06/12) :** `gemini-3.8-flash` = 5 req/min,
+  **20 req/jour** → inutilisable ; `gemini-3.5-flash-lite` = 15 req/min, 500 req/jour → modèle principal
+  (analyse + génération), repli Groq. Le run complet est limité au split **test** (120 cas, ~240 appels)
+  pour tenir dans le quota restant du jour.
