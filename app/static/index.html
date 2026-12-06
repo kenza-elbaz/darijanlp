@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DarijaNLP — المساطر الإدارية بالدارجة</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">د</span>
+      <div>
+        <h1>DarijaNLP</h1>
+        <p class="tagline">Assistant des démarches administratives · مساعد المساطر الإدارية</p>
+      </div>
+    </div>
+    <div class="controls">
+      <label class="sr" for="lang">Langue de réponse</label>
+      <select id="lang" title="Langue de réponse / لغة الجواب">
+        <option value="auto">🔄 Auto (comme vous)</option>
+        <option value="darija_ar">الدارجة (حروف عربية)</option>
+        <option value="darija_latin">Darija (3arbiya b lettres latines)</option>
+        <option value="msa">العربية الفصحى</option>
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+      </select>
+      <button id="new-chat" class="ghost" title="Nouvelle conversation">＋ Nouvelle</button>
+      <button id="report-btn" class="ghost" title="Signaler un problème">⚑ Signaler</button>
+    </div>
+  </header>
+
+  <div class="notice" role="note">
+    ℹ️ Informations issues du portail officiel <a href="https://www.idarati.ma" target="_blank" rel="noopener">idarati.ma</a>.
+    Vérifiez toujours auprès de l'administration avant de vous déplacer. Ne partagez pas de données personnelles (N° CIN, téléphone…).
+  </div>
+
+  <main id="chat" aria-live="polite">
+    <section id="welcome" class="welcome">
+      <h2 dir="rtl">سولني على أي مسطرة إدارية 👋</h2>
+      <p>Écrivez en darija (عربية أو 3arbiya), en français, en anglais… ou en mélangeant.</p>
+      <div class="examples">
+        <button class="example" dir="rtl">شنو خاصني باش نجدد البطاقة الوطنية؟</button>
+        <button class="example">chhal katswa lpaspor w ch7al katakhod?</button>
+        <button class="example">Quels documents pour un extrait de casier judiciaire ?</button>
+        <button class="example">wach khassni 3a9d lizdiyad bach ndir la carte nationale?</button>
+        <button class="example">How do I get a birth certificate copy?</button>
+      </div>
+    </section>
+  </main>
+
+  <form id="composer" autocomplete="off">
+    <textarea id="input" rows="1" dir="auto" maxlength="1000"
+      placeholder="Kteb so2al dyalek… · اكتب سؤالك… · Écrivez votre question…" required></textarea>
+    <button id="send" type="submit" aria-label="Envoyer">➤</button>
+  </form>
+  <div id="counter" class="counter">0 / 1000</div>
+
+  <dialog id="report-dialog">
+    <form method="dialog" id="report-form">
+      <h3>Signaler un problème · بلّغ على مشكل</h3>
+      <label>Type
+        <select id="report-category">
+          <option value="wrong_answer">Réponse incorrecte</option>
+          <option value="language">Mauvaise langue / darija mal comprise</option>
+          <option value="bug">Bug technique</option>
+          <option value="other">Autre</option>
+        </select>
+      </label>
+      <label>Description
+        <textarea id="report-text" rows="4" minlength="3" maxlength="2000" dir="auto" required></textarea>
+      </label>
+      <p class="hint">Vous pouvez aussi ouvrir un ticket : <a id="issues-link" target="_blank" rel="noopener">GitHub Issues</a></p>
+      <div class="dialog-actions">
+        <button value="cancel" class="ghost" formnovalidate>Annuler</button>
+        <button id="report-submit" value="default">Envoyer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
