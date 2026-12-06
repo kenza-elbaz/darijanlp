@@ -38,17 +38,34 @@ def build_engine(settings) -> ChatEngine:
     return ChatEngine(settings, retriever, llm)
 
 
-@asynccontextmanager
-async def lifespan(app: FastAPI):
+def init_state(app: FastAPI) -> None:
+    """Idempotent initialisation. Called from the lifespan hook (classic server)
+    and lazily on the first request (serverless platforms such as Vercel do not
+    guarantee that ASGI lifespan events are run)."""
+    if getattr(app.state, "ready", False):
+        return
     settings = get_settings()
     app.state.settings = settings
     app.state.db = Database(settings.database_url)
     app.state.engine = build_engine(settings)
     app.state.limiter = RateLimiter(settings.rate_limit_per_minute)
+    app.state.ready = True
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    app.state.ready = False      # a (re)started server always gets fresh state
+    init_state(app)
     yield
 
 
 app = FastAPI(title="DarijaNLP", version=APP_VERSION, lifespan=lifespan)
+
+
+@app.middleware("http")
+async def ensure_initialised(request: Request, call_next):
+    init_state(request.app)
+    return await call_next(request)
 
 
 class ChatIn(BaseModel):

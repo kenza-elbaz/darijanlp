@@ -55,7 +55,10 @@ Statut « À valider » = hypothèse à confirmer par l'évaluation (étape 6 du
 
 ## ADR-08 — Plateforme et déploiement
 - FastAPI + interface HTML/JS sans framework (RTL natif via `dir="auto"`), SQLAlchemy (SQLite en local, PostgreSQL en production).
-- Hébergement : Render (palier gratuit : service web + PostgreSQL). Mise en veille après 15 min d'inactivité (~1 min de réveil) : limite assumée et signalée dans l'interface.
+- Hébergement : **révisé le 06/12** — Render (choix initial) exige désormais une carte bancaire même
+  pour le plan gratuit. Retenu : **Vercel Hobby** (FastAPI en fonction serverless) + **Neon Free**
+  (PostgreSQL serverless, sans limite de durée, contrairement à la base gratuite Render limitée à 30 jours).
+  Coût : adaptation au serverless (initialisation paresseuse, état hors processus). Voir docs/DEPLOYMENT.md.
 - Écarté : Hugging Face Spaces — depuis mi-2026, de nombreux comptes gratuits signalent que l'exécution sur CPU Basic exige l'abonnement PRO, contrairement à la documentation : risque trop élevé pour un délai d'une semaine.
 - Remontée des problèmes : bouton 👍/👎 avec commentaire, formulaire « Signaler » (stocké en base), lien GitHub Issues, statistiques d'administration protégées par jeton.
 - CI : GitHub Actions exécute la suite de tests à chaque push.

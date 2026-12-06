@@ -61,3 +61,19 @@ def test_internal_error_is_not_leaked(settings, monkeypatch):
     with make_client(settings, monkeypatch, llm=Boom()) as c:
         r = c.post("/api/chat", json={"message": "passeport"})
         assert r.status_code == 500 and "secret" not in r.text
+
+
+def test_db_url_forces_psycopg3():
+    from app.db import normalize_db_url
+    assert normalize_db_url("postgres://u:p@h/db").startswith("postgresql+psycopg://")
+    assert normalize_db_url("postgresql://u:p@h/db?sslmode=require") == "postgresql+psycopg://u:p@h/db?sslmode=require"
+    assert normalize_db_url("sqlite:///x.db") == "sqlite:///x.db"
+
+
+def test_works_without_lifespan(settings, monkeypatch):
+    # serverless: no lifespan event -> the middleware must initialise lazily
+    from app.main import app as fresh
+    fresh.state.ready = False
+    make_client(settings, monkeypatch)
+    c = TestClient(fresh)          # not used as context manager => no lifespan
+    assert c.get("/api/health").json()["status"] == "ok"

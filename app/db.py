@@ -62,12 +62,24 @@ class IssueReport(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
 
+def normalize_db_url(url: str) -> str:
+    """Hosting providers give "postgres://" or "postgresql://" URLs; SQLAlchemy
+    would then look for psycopg2, which we do not install. Force psycopg v3."""
+    for prefix in ("postgres://", "postgresql://"):
+        if url.startswith(prefix):
+            return "postgresql+psycopg://" + url[len(prefix):]
+    return url
+
+
 class Database:
     def __init__(self, url: str):
-        # Render provides "postgres://"; SQLAlchemy 2 expects "postgresql://"
-        if url.startswith("postgres://"):
-            url = "postgresql://" + url[len("postgres://"):]
-        kwargs = {"connect_args": {"check_same_thread": False}} if url.startswith("sqlite") else {"pool_pre_ping": True}
+        url = normalize_db_url(url)
+        if url.startswith("sqlite"):
+            kwargs = {"connect_args": {"check_same_thread": False}}
+        else:
+            # small pool + liveness check: serverless instances are short-lived and
+            # Neon suspends idle computes (scale-to-zero)
+            kwargs = {"pool_pre_ping": True, "pool_size": 2, "max_overflow": 2, "pool_recycle": 280}
         self.engine = create_engine(url, **kwargs)
         Base.metadata.create_all(self.engine)
         self.Session = sessionmaker(self.engine, expire_on_commit=False)

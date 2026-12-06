@@ -1,36 +1,51 @@
-# Déploiement — DarijaNLP sur Render (palier gratuit)
+# Déploiement — DarijaNLP sur Vercel (Hobby) + Neon Postgres (Free)
+
+## Pourquoi pas Render ? (décision révisée, voir ADR-08)
+Render exigeait une carte bancaire, y compris pour le plan gratuit (Blueprint puis création manuelle),
+le 06/12/2026. Contrainte du projet : budget nul, aucune carte. Vercel Hobby et Neon Free sont
+gratuits sans carte.
 
 ## Architecture déployée
-- **Service web** (FastAPI + interface HTML), plan Free, construit depuis la branche `dev` du dépôt GitHub.
-- **PostgreSQL** (plan Free) : conversations, messages (texte caviardé), avis 👍/👎, signalements.
-- **Secrets** (variables d'environnement, jamais dans le dépôt) : `GEMINI_API_KEY`, `GROQ_API_KEY`,
-  `ADMIN_TOKEN` (généré par Render), `ISSUES_URL`.
-- L'index dense (`data/index/embeddings.npy`, 40 × 768) est versionné : aucun ré-encodage au démarrage.
-- Infrastructure décrite par `render.yaml` (Blueprint) : le déploiement est reproductible et documenté.
+- **Vercel (Hobby)** : l'application FastAPI s'exécute en **fonction serverless** Python
+  (`api/index.py`, toutes les routes réécrites vers elle par `vercel.json`, durée max. 60 s).
+  Déploiement continu depuis la branche `dev` du dépôt GitHub (chaque push redéploie).
+- **Neon (Free)** : PostgreSQL serverless (conversations, messages caviardés, avis, signalements).
+  Mise en veille après 5 min d'inactivité, réveil en quelques centaines de ms.
+- **Secrets** (variables d'environnement Vercel) : `GEMINI_API_KEY` (projet AI Studio distinct de
+  l'évaluation), `GROQ_API_KEY`, `DATABASE_URL` (Neon), `ADMIN_TOKEN`, `ISSUES_URL`.
+- L'index dense (`data/index/embeddings.npy`, 40 × 768) est versionné et embarqué dans la fonction.
 
-## Procédure (≈ 10 min)
-1. render.com → **New → Blueprint** → autoriser l'accès GitHub au dépôt `darijanlp` → sélectionner le dépôt.
-2. Render lit `render.yaml` et propose : service `darijanlp` (Free) + base `darijanlp-db` (Free).
-3. Renseigner les secrets demandés :
-   - `GEMINI_API_KEY` : clé d'un **projet AI Studio distinct** de celui de l'évaluation (quotas séparés) ;
-   - `GROQ_API_KEY` ;
-   - `ISSUES_URL` : `https://github.com/kenza-elbaz/darijanlp/issues`.
-4. **Apply** → attendre « Live » (build ~3–5 min). URL : `https://darijanlp.onrender.com` (ou variante).
-5. Vérifier : `GET /api/health` → `{"status":"ok","procedures":40,"dense_retrieval":true}`.
-6. Déploiement continu : chaque push sur `dev` redéploie automatiquement ; un échec de build laisse
-   la version précédente en ligne.
+## Adaptations du code au serverless
+1. Initialisation **paresseuse et idempotente** (`init_state`) : la plateforme ne garantit pas
+   l'exécution du hook ASGI « lifespan » → initialisation au premier appel (middleware).
+2. URL de base de données normalisée vers le pilote psycopg 3 (`postgresql+psycopg://`).
+3. Petit pool de connexions + `pool_pre_ping` (instances éphémères, base qui se met en veille).
+4. Le limiteur de débit en mémoire est **par instance** : protection approximative, acceptable
+   pour une démonstration (une solution multi-instance exigerait Redis).
+
+## Procédure
+### A. Base Neon (≈ 3 min)
+1. https://console.neon.tech/signup (connexion GitHub ou Google) → créer un projet `darijanlp`,
+   région **AWS Europe Central (Frankfurt)**.
+2. Dashboard → **Connect** → copier la chaîne de connexion (`postgresql://…?sslmode=require`).
+### B. Vercel (≈ 5 min)
+1. https://vercel.com/signup → **Continue with GitHub** (plan Hobby).
+2. **Add New → Project** → importer `kenza-elbaz/darijanlp` (autoriser l'accès au dépôt).
+3. Framework : laisser la détection (ou *Other*). Ne rien changer aux commandes.
+4. **Environment Variables** : `DATABASE_URL`, `GEMINI_API_KEY`, `GROQ_API_KEY`, `ADMIN_TOKEN`
+   (mot de passe long inventé), `ISSUES_URL` = `https://github.com/kenza-elbaz/darijanlp/issues`.
+5. **Deploy**. Vérifier `https://<projet>.vercel.app/api/health` →
+   `{"status":"ok","procedures":40,"dense_retrieval":true}`.
 
 ## Exploitation
-- Statistiques d'administration : `GET /api/admin/stats` avec l'en-tête `x-admin-token: <ADMIN_TOKEN>`
-  (valeur visible dans Render → Environment).
-- Remontée des problèmes : bouton 👍/👎 (+ commentaire), formulaire « Signaler » (stocké en base),
-  lien vers les GitHub Issues.
+- Statistiques : `GET /api/admin/stats` avec l'en-tête `x-admin-token: <ADMIN_TOKEN>`.
+- Journaux : Vercel → projet → **Logs**. Retour arrière : Vercel → Deployments → *Promote* une version.
 
-## Limites connues du palier gratuit (assumées)
+## Limites connues (assumées)
 | Limite | Conséquence | Mesure |
 |---|---|---|
-| Mise en veille après 15 min sans trafic | 1er message lent (~1 min) | message d'attente dans l'interface ; ouvrir l'URL avant une démo |
-| Système de fichiers éphémère | SQLite inutilisable en production | PostgreSQL |
-| Postgres gratuit : 1 Go, limite de 30 jours, 1 base par espace | données de test seulement | suffisant pour le projet ; export avant expiration |
-| Quota Gemini gratuit : 500 req/jour (flash-lite) | ~200 conversations/jour | chaîne de repli Groq ; limitation de débit par session |
-| Dépôt privé | les testeurs externes ne voient pas les Issues | formulaire « Signaler » intégré = canal principal |
+| Démarrage à froid des fonctions + réveil Neon | 1er message plus lent | message d'attente dans l'interface |
+| Limiteur de débit par instance | limitation approximative | suffisant pour la démo ; Redis en production |
+| Quota Gemini gratuit (500 req/jour, flash-lite) | ~200 conversations/jour | chaîne de repli Groq ; projet AI Studio dédié |
+| Plan Hobby = usage personnel non commercial | adapté à un projet académique | passage en Pro pour un usage réel |
+| Dépôt privé | les testeurs ne voient pas les Issues | formulaire « Signaler » intégré = canal principal |

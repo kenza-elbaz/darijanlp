@@ -100,3 +100,10 @@ Corrections :
   À titre indicatif sur v1 (non utilisé pour régler) : 98,8 % des répondables conservées, 4/10 non
   couverts filtrés par le seuil, le reste confié à `NOT_FOUND`. Effet combiné mesuré au run v2.
 - Amélioration future : ajouter des questions de suivi au split dev.
+
+## v0.7 — 06/12/2026 — hébergement Vercel + Neon
+- Render refuse le plan gratuit sans carte bancaire → bascule vers Vercel Hobby + Neon Free (sans carte).
+- Adaptations serverless : initialisation paresseuse idempotente (le hook lifespan n'est pas garanti),
+  point d'entrée `api/index.py`, `vercel.json` (réécritures, 60 s max), pool de connexions réduit.
+- **Bogue latent corrigé** : une URL `postgresql://` faisait charger psycopg2 (non installé) → l'application
+  aurait échoué au démarrage avec n'importe quel Postgres hébergé. Normalisation vers psycopg 3 + test.

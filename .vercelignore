@@ -1,0 +1,5 @@
+eval/results
+tests
+docs/screenshots
+*.db
+.github

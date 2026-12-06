@@ -55,6 +55,7 @@ class Settings(BaseSettings):
     history_turns: int = 6
     max_message_chars: int = 1000
     rate_limit_per_minute: int = 12
+    # Local default. In production set DATABASE_URL (Neon Postgres).
     database_url: str = f"sqlite:///{ROOT / 'darijanlp.db'}"
     admin_token: str = ""
     issues_url: str = "https://github.com/"
