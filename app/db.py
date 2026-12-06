@@ -79,7 +79,10 @@ class Database:
         else:
             # small pool + liveness check: serverless instances are short-lived and
             # Neon suspends idle computes (scale-to-zero)
-            kwargs = {"pool_pre_ping": True, "pool_size": 2, "max_overflow": 2, "pool_recycle": 280}
+            kwargs = {"pool_pre_ping": True, "pool_size": 2, "max_overflow": 2, "pool_recycle": 280,
+                      # Neon's "-pooler" endpoint is PgBouncer (transaction mode): disable
+                      # psycopg's automatic server-side prepared statements
+                      "connect_args": {"prepare_threshold": None}}
         self.engine = create_engine(url, **kwargs)
         Base.metadata.create_all(self.engine)
         self.Session = sessionmaker(self.engine, expire_on_commit=False)
