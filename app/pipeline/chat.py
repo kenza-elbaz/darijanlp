@@ -168,6 +168,8 @@ class ChatEngine:
         lexical, dense_q = self.build_queries(message, profile, analysis)
         hits = self.retriever.search(lexical, dense_query=dense_q, k=self.s.top_k,
                                      mode=self.s.retrieval_mode)
+        if self.retriever.last_dense_failed:
+            flags.append("dense_failed_bm25_only")
         retrieval_log = [{"id": h.procedure.id, "title": h.procedure.title, "score": h.score,
                           "bm25": h.bm25, "dense": h.dense} for h in hits]
         if not self.is_confident(hits):

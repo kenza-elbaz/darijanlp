@@ -49,9 +49,15 @@ def evaluate_case(engine, case: dict, retrieval_only: bool) -> dict:
     history: list[dict] = []
     t0 = time.perf_counter()
     res = None
-    for turn in case["turns"]:
-        if retrieval_only and turn is case["turns"][-1]:
-            res = retrieval_step(engine, turn, history)
+    turns = case["turns"]
+    for i, turn in enumerate(turns):
+        last = i == len(turns) - 1
+        if retrieval_only:
+            if last:
+                res = retrieval_step(engine, turn, history)
+            else:
+                # no generation for earlier turns: history keeps the user turns only
+                history += [{"role": "user", "content": turn}, {"role": "assistant", "content": "…"}]
         else:
             res = engine.respond(turn, history)
             history += [{"role": "user", "content": turn}, {"role": "assistant", "content": res.answer}]
@@ -71,8 +77,11 @@ def retrieval_step(engine, message: str, history: list[dict]) -> dict:
     hits = engine.retriever.search(lexical, dense_query=dense_q, k=engine.s.top_k,
                                    mode=engine.s.retrieval_mode)
     confident = engine.is_confident(hits)
+    flags = [] if analysis or engine.s.query_mode != "llm" else ["no_analysis"]
+    if engine.retriever.last_dense_failed:
+        flags.append("dense_failed_bm25_only")
     return {"answer": "", "intent": intent if intent != "procedure_question" or confident else "no_answer",
-            "reply_language": profile.reply_language, "flags": [] if analysis else ["no_analysis"],
+            "reply_language": profile.reply_language, "flags": flags,
             "sources": [], "retrieval": [{"id": h.procedure.id, "score": h.score, "bm25": h.bm25,
                                           "dense": h.dense} for h in hits]}
 
@@ -144,6 +153,8 @@ def main():
 
     overrides = {k: v for k, v in {"query_mode": args.query_mode, "retrieval_mode": args.retrieval_mode,
                                    "llm_main_model": args.main_model}.items() if v}
+    overrides.setdefault("embedding_retries", 3)   # never silently degrade during evaluation
+    overrides.setdefault("llm_max_wait_s", 30.0)
     settings = Settings(**overrides)
     engine = build_engine(settings)
     cases = [json.loads(l) for l in open(args.testset, encoding="utf-8") if l.strip()]
@@ -172,7 +183,9 @@ def main():
             print(f"[{i}/{len(cases)}] {case['id']:28s} {out['intent']:18s} {out['score']}")
             if args.sleep:
                 time.sleep(args.sleep)
-    summary = summarize(rows)
+    valid = [r for r in rows if "dense_failed_bm25_only" not in r.get("flags", [])]
+    summary = summarize(valid)
+    summary["excluded_dense_failures"] = len(rows) - len(valid)
     summary["config"] = {"query_mode": settings.query_mode, "retrieval_mode": settings.retrieval_mode,
                          "main_model": settings.llm_main_model, "analysis_model": settings.llm_analysis_model,
                          "retrieval_only": args.retrieval_only, "dense_available": engine.retriever.dense_available,

@@ -17,11 +17,15 @@ class Settings(BaseSettings):
     # Main generation model and lighter model used for query analysis.
     llm_main_model: str = "gemini-3.8-flash"
     llm_analysis_model: str = "gemini-3.5-flash-lite"
-    # Fallback provider used when Gemini fails or is rate-limited.
-    llm_fallback_model: str = "openai/gpt-oss-120b"
+    # Fallback chain (comma-separated), tried in order when the primary fails or
+    # is rate-limited. Groq free tier is limited to ~8k tokens/min for the
+    # 120B model, so a smaller Groq model with a higher limit comes last.
+    llm_fallback_models: str = "gemini-3.5-flash-lite,openai/gpt-oss-120b,llama-3.1-8b-instant"
+    llm_max_wait_s: float = 8.0       # max wait honoured on a 429/503 retry hint
+    embedding_retries: int = 0        # 0 in production (latency); >0 in evaluation
     embedding_model: str = "gemini-embedding-001"
     embedding_dim: int = 768
-    llm_timeout_s: float = 30.0
+    llm_timeout_s: float = 20.0
     llm_temperature: float = 0.2
 
     # --- Retrieval ---

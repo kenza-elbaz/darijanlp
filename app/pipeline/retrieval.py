@@ -52,6 +52,7 @@ class HybridRetriever:
         elif embeddings is not None:
             log.warning("Embeddings/corpus size mismatch: dense retrieval disabled")
         self.embed_query = embed_query
+        self.last_dense_failed = False
 
     @property
     def dense_available(self) -> bool:
@@ -64,12 +65,14 @@ class HybridRetriever:
         return np.asarray(self._bm25.get_scores(tokens))
 
     def dense_scores(self, query: str) -> np.ndarray | None:
+        self.last_dense_failed = False
         if not self.dense_available:
             return None
         try:
             q = self.embed_query(query)
         except Exception as exc:  # network / quota error -> degrade to BM25
-            log.warning("Query embedding failed (%s): BM25 only", exc)
+            log.warning("Query embedding failed (%s): BM25 only", str(exc)[:120])
+            self.last_dense_failed = True
             return None
         if q is None:
             return None
