@@ -4,76 +4,85 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DarijaNLP — المساطر الإدارية بالدارجة</title>
+  <meta name="description" content="Posez vos questions sur les démarches administratives marocaines en darija, arabizi, français ou anglais. Réponses tirées des fiches officielles idarati.ma.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">
-      <span class="logo">د</span>
-      <div>
-        <h1>DarijaNLP</h1>
-        <p class="tagline">Assistant des démarches administratives · مساعد المساطر الإدارية</p>
-      </div>
-    </div>
+    <a class="brand" href="/" aria-label="DarijaNLP, accueil">
+      <span class="brand-mark" aria-hidden="true">د</span>
+      <span class="brand-name">DarijaNLP</span>
+    </a>
     <div class="controls">
-      <label class="sr" for="lang">Langue de réponse</label>
-      <select id="lang" title="Langue de réponse / لغة الجواب">
-        <option value="auto">🔄 Auto (comme vous)</option>
-        <option value="darija_ar">الدارجة (حروف عربية)</option>
-        <option value="darija_latin">Darija (3arbiya b lettres latines)</option>
-        <option value="msa">العربية الفصحى</option>
-        <option value="fr">Français</option>
-        <option value="en">English</option>
-      </select>
-      <button id="new-chat" class="ghost" title="Nouvelle conversation">＋ Nouvelle</button>
-      <button id="report-btn" class="ghost" title="Signaler un problème">⚑ Signaler</button>
+      <label class="lang">
+        <span class="sr">Langue de la réponse</span>
+        <select id="lang">
+          <option value="auto">Répondre comme moi</option>
+          <option value="darija_ar">الدارجة</option>
+          <option value="darija_latin">Darija (3arbiya)</option>
+          <option value="msa">العربية الفصحى</option>
+          <option value="fr">Français</option>
+          <option value="en">English</option>
+        </select>
+      </label>
+      <button id="new-chat" class="ghost" type="button">Nouvelle question</button>
+      <button id="report-btn" class="ghost" type="button">Signaler un problème</button>
     </div>
   </header>
 
-  <div class="notice" role="note">
-    ℹ️ Informations issues du portail officiel <a href="https://www.idarati.ma" target="_blank" rel="noopener">idarati.ma</a>.
-    Vérifiez toujours auprès de l'administration avant de vous déplacer. Ne partagez pas de données personnelles (N° CIN, téléphone…).
-  </div>
-
   <main id="chat" aria-live="polite">
     <section id="welcome" class="welcome">
-      <h2 dir="rtl">سولني على أي مسطرة إدارية 👋</h2>
-      <p>Écrivez en darija (<bdi dir="rtl">بالعربية</bdi> ou <bdi>3arbiya</bdi>), en français, en anglais… ou en mélangeant.</p>
-      <div class="examples">
-        <button class="example" dir="rtl">شنو خاصني باش نجدد البطاقة الوطنية؟</button>
-        <button class="example">chhal katswa lpaspor w ch7al katakhod?</button>
-        <button class="example">Quels documents pour un extrait de casier judiciaire ?</button>
-        <button class="example">wach khassni 3a9d lizdiyad bach ndir la carte nationale?</button>
-        <button class="example">How do I get a birth certificate copy?</button>
+      <h1 dir="rtl">سولني على أي ورقة إدارية</h1>
+      <p class="lede">Carte nationale, passeport, acte de naissance, permis… Écrivez comme vous parlez :
+        en darija (<bdi dir="rtl">بالعربية</bdi> ou <bdi>3arbiya</bdi>), en français, en anglais, ou en mélangeant.</p>
+      <div class="examples" role="list">
+        <button class="example" role="listitem" dir="rtl">شنو خاصني باش نجدد البطاقة الوطنية؟</button>
+        <button class="example" role="listitem">chhal katswa lpaspor w ch7al katakhod?</button>
+        <button class="example" role="listitem">wach khassni 3a9d lizdiyad bach ndir la carte nationale?</button>
+        <button class="example" role="listitem">Quels documents pour un extrait de casier judiciaire ?</button>
+        <button class="example" role="listitem">How do I get a copy of my birth certificate?</button>
       </div>
+      <p class="source-note">Les réponses viennent des fiches officielles du portail
+        <a href="https://www.idarati.ma" target="_blank" rel="noopener">idarati.ma</a>, et chaque fiche utilisée est citée.
+        Vérifiez auprès de l'administration avant de vous déplacer.</p>
     </section>
   </main>
 
-  <form id="composer" autocomplete="off">
-    <textarea id="input" rows="1" dir="auto" maxlength="1000"
-      placeholder="Kteb so2al dyalek… · اكتب سؤالك… · Écrivez votre question…" required></textarea>
-    <button id="send" type="submit" aria-label="Envoyer">➤</button>
-  </form>
-  <div id="counter" class="counter">0 / 1000</div>
+  <div class="composer-wrap">
+    <form id="composer" autocomplete="off">
+      <textarea id="input" rows="1" dir="auto" maxlength="1000"
+        placeholder="Kteb so2al dyalek… · اكتب سؤالك… · Votre question…" required
+        aria-label="Votre question"></textarea>
+      <button id="send" type="submit" aria-label="Envoyer la question">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 11.5 20 4l-6.5 17-2.6-7.4L3 11.5Z" fill="currentColor"/></svg>
+      </button>
+    </form>
+    <p class="composer-meta"><span>Ne partagez pas de données personnelles (N° CIN, téléphone).</span><span id="counter">0 / 1000</span></p>
+  </div>
 
-  <dialog id="report-dialog">
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <dialog id="report-dialog" aria-labelledby="report-title">
     <form method="dialog" id="report-form">
-      <h3>Signaler un problème · بلّغ على مشكل</h3>
-      <label>Type
+      <h2 id="report-title">Signaler un problème <span dir="rtl" lang="ary">· بلّغ على مشكل</span></h2>
+      <label>Ce qui ne va pas
         <select id="report-category">
-          <option value="wrong_answer">Réponse incorrecte</option>
-          <option value="language">Mauvaise langue / darija mal comprise</option>
-          <option value="bug">Bug technique</option>
-          <option value="other">Autre</option>
+          <option value="wrong_answer">La réponse est fausse ou incomplète</option>
+          <option value="language">La darija n'est pas comprise ou la langue est mauvaise</option>
+          <option value="bug">Le site ne marche pas correctement</option>
+          <option value="other">Autre chose</option>
         </select>
       </label>
-      <label>Description
+      <label>Décrivez ce qui s'est passé
         <textarea id="report-text" rows="4" minlength="3" maxlength="2000" dir="auto" required></textarea>
       </label>
-      <p class="hint">Vous pouvez aussi ouvrir un ticket : <a id="issues-link" target="_blank" rel="noopener">GitHub Issues</a></p>
+      <p class="hint">Les développeurs lisent chaque signalement. Vous pouvez aussi ouvrir un ticket sur <a id="issues-link" target="_blank" rel="noopener">GitHub</a>.</p>
       <div class="dialog-actions">
         <button value="cancel" class="ghost" formnovalidate>Annuler</button>
-        <button id="report-submit" value="default">Envoyer</button>
+        <button id="report-submit" value="default">Envoyer le signalement</button>
       </div>
     </form>
   </dialog>
