@@ -36,7 +36,7 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .brand { display: flex; align-items: center; gap: .55rem; text-decoration: none; }
 .brand-mark {
   width: 34px; height: 34px; display: grid; place-items: center; border-radius: 6px;
-  background: var(--ink); color: var(--paper); font-family: var(--display); font-size: 1.25rem; line-height: 1;
+  background: var(--ink); color: var(--paper); font-family: var(--font); font-weight: 600; font-size: 1.2rem; line-height: 1;
 }
 .brand-name { font-family: var(--display); font-weight: 700; font-size: 1.2rem; letter-spacing: .01em; }
 .controls { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
