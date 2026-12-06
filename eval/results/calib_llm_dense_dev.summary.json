@@ -1,0 +1,80 @@
+{
+  "answer": {
+    "hit@1": 1.0,
+    "family@1": 1.0,
+    "hit@k": 1.0,
+    "rr": 1.0,
+    "answered": 1.0,
+    "lang_decision_ok": 1.0,
+    "n": 30
+  },
+  "answer/darija_ar": {
+    "hit@1": 1.0,
+    "family@1": 1.0,
+    "hit@k": 1.0,
+    "rr": 1.0,
+    "answered": 1.0,
+    "lang_decision_ok": 1.0,
+    "n": 6
+  },
+  "answer[dev]": {
+    "hit@1": 1.0,
+    "family@1": 1.0,
+    "hit@k": 1.0,
+    "rr": 1.0,
+    "answered": 1.0,
+    "lang_decision_ok": 1.0,
+    "n": 30
+  },
+  "answer/arabizi": {
+    "hit@1": 1.0,
+    "family@1": 1.0,
+    "hit@k": 1.0,
+    "rr": 1.0,
+    "answered": 1.0,
+    "lang_decision_ok": 1.0,
+    "n": 6
+  },
+  "answer/fr": {
+    "hit@1": 1.0,
+    "family@1": 1.0,
+    "hit@k": 1.0,
+    "rr": 1.0,
+    "answered": 1.0,
+    "lang_decision_ok": 1.0,
+    "n": 6
+  },
+  "answer/en": {
+    "hit@1": 1.0,
+    "family@1": 1.0,
+    "hit@k": 1.0,
+    "rr": 1.0,
+    "answered": 1.0,
+    "lang_decision_ok": 1.0,
+    "n": 6
+  },
+  "answer/mixed": {
+    "hit@1": 1.0,
+    "family@1": 1.0,
+    "hit@k": 1.0,
+    "rr": 1.0,
+    "answered": 1.0,
+    "lang_decision_ok": 1.0,
+    "n": 6
+  },
+  "latency_ms": {
+    "p50": 924,
+    "p95": 1160
+  },
+  "flags": {},
+  "excluded_dense_failures": 0,
+  "config": {
+    "query_mode": "llm",
+    "retrieval_mode": "dense",
+    "main_model": "gemini-3.5-flash-lite",
+    "analysis_model": "gemini-3.5-flash-lite",
+    "retrieval_only": true,
+    "dense_available": true,
+    "n_cases": 30
+  }
+}

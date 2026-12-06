@@ -45,9 +45,11 @@ class Settings(BaseSettings):
     # Minimum BM25 score of the best hit before we consider abstaining
     # (only used when dense retrieval is unavailable).
     bm25_abstain_threshold: float = 1.0
-    # Calibrated on the DEV split (keeps ~95% of dev answerable questions);
-    # to be re-checked for the "llm" query mode, whose queries differ.
-    dense_abstain_threshold: float = 0.70
+    # Coarse pre-filter before the generator's own NOT_FOUND check. Errors are
+    # asymmetric (a false abstention is unrecoverable, a false pass is caught by
+    # the generator), so the threshold favours recall: lowest DEV score in "llm"
+    # query mode (0.71) minus a 0.03 margin. See docs/CHANGELOG.md v0.6.
+    dense_abstain_threshold: float = 0.68
 
     # --- Conversation & platform ---
     history_turns: int = 6

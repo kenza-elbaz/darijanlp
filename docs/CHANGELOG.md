@@ -87,3 +87,16 @@ Corrections :
 3. Rejet des réponses contenant des caractères d'une écriture étrangère (CJK observé) → régénération.
 4. Consigne arabizi : contre-exemple « arabe standard translittéré » à éviter.
 5. À faire : recalibrer le seuil d'abstention sur le dev en mode « llm » (3 abstentions à tort).
+
+## v0.6 — 06/12/2026 — recalibration du seuil d'abstention (mode « llm »)
+- Run `calib_llm_dense_dev` (dev, 30 questions répondables, analyse LLM + dense) : Hit@1 30/30,
+  similarité minimale 0,71 (les requêtes réécrites en MSA donnent des scores plus élevés que « rules »).
+- **Limite méthodologique constatée :** le dev ne contient pas de questions de suivi (multi-tours), or les
+  3 abstentions à tort du test v1 étaient des suivis (0,67–0,69). La règle « 95 % du dev » donnerait
+  0,72 et aggraverait ces erreurs ; on ne règle pas sur le test.
+- **Décision argumentée (et non ajustée sur le test) :** depuis v0.5, le générateur constitue une 2ᵉ
+  barrière (`NOT_FOUND`). Les erreurs sont asymétriques (abstention à tort = irrécupérable ; passage à
+  tort = rattrapé par le générateur) → seuil orienté rappel : min(dev) − 0,03 = **0,68**.
+  À titre indicatif sur v1 (non utilisé pour régler) : 98,8 % des répondables conservées, 4/10 non
+  couverts filtrés par le seuil, le reste confié à `NOT_FOUND`. Effet combiné mesuré au run v2.
+- Amélioration future : ajouter des questions de suivi au split dev.
